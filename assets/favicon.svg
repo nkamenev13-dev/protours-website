@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>ProTours</title>
+  <path fill="#c21c39" d="M112 0h288a112 112 0 0 1 112 112v288a112 112 0 0 1-112 112H32a32 32 0 0 1-32-32V112A112 112 0 0 1 112 0Z"/>
+  <g fill="#fff">
+    <path fill-rule="evenodd" d="M82 124h107c66 0 103 27 103 74 0 51-39 80-105 80h-26v67l31 8v15H82v-15l29-8V147l-29-8Zm79 24v106h23c36 0 56-20 56-53 0-35-20-53-57-53Z"/>
+    <path d="M281 174h161l5 65h-17l-15-40h-30v156l29 8v15H307v-15l29-8V199h-29l-15 40h-17Z"/>
+  </g>
+</svg>

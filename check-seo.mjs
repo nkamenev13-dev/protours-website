@@ -42,7 +42,7 @@ try {
       }
       for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
         const target = new URL(href.replaceAll('&amp;', '&'), url);
-        if (target.origin !== canonicalOrigin || target.pathname.startsWith('/assets/')) continue;
+        if (target.origin !== canonicalOrigin || target.pathname.startsWith('/assets/') || /\.(?:ico|png|svg)$/.test(target.pathname)) continue;
         assert(urls.includes(target.origin + target.pathname), `Internal link to noncanonical URL: ${href}`);
       }
       const images = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0]);

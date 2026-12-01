@@ -106,6 +106,10 @@ function layout(lang, page, title, description, main) {
   ${Object.keys(copy).map(language => `<link rel="alternate" hreflang="${language}" href="${canonicalUrl(language, page)}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${canonicalUrl(defaultLanguage, page)}">
   <meta name="theme-color" content="#f7f4ef">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <title>${title} · ProTours</title>
   ${editorialMeta}
   <link rel="stylesheet" href="../assets/site.css">
@@ -462,6 +466,8 @@ for (const [lang, t] of Object.entries(copy)) {
 }
 
 await cp(new URL('./assets/', import.meta.url), new URL('assets/', root), { recursive: true });
+await cp(new URL('./assets/favicon.ico', import.meta.url), new URL('favicon.ico', root));
+await cp(new URL('./assets/apple-touch-icon.png', import.meta.url), new URL('apple-touch-icon.png', root));
 const t = copy[defaultLanguage];
 const rootPage = html => html
   .replaceAll('../assets/', 'assets/').replace('../fr/', 'fr/')
