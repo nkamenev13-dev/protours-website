@@ -7,7 +7,7 @@ const cnil = '<a href="https://www.cnil.fr/fr/adresser-une-plainte">CNIL</a>';
 export const privacy = {
   en: {
     title: 'Privacy Policy',
-    updated: 'Effective date: 11 November 2026',
+    updated: 'Last updated: 1 December 2026',
     description: 'How LG-Platform handles personal data for ProTours enquiries and bookings.',
     intro: 'LG-Platform SARL, operating as ProTours, is the data controller for enquiries and bookings submitted through ProTours.',
     sections: [
@@ -18,12 +18,13 @@ export const privacy = {
       ['5. Your rights', `<p>Where applicable, you may request access, correction, deletion, restriction or portability of your data, or object to its processing. To exercise your rights, email ${contact}. You may also lodge a complaint with the ${cnil} or another competent supervisory authority.</p>`],
       ['6. Data security', '<p>We use appropriate technical and organisational measures to protect personal data against unauthorised access, misuse, loss or destruction.</p>'],
       ['7. Changes to this policy', '<p>We publish changes to this policy here with the updated effective date.</p>'],
+      ['Analytics preferences', '<p>With your consent, we load Google Tag Manager to deliver analytics tags, including Google Analytics when configured. These tags may process page views, interactions, device and browser information and set analytics cookies. Google receives the data collected by these tags. Analytics is optional and is blocked until you accept. You can reject it or withdraw your consent using Privacy preferences in the footer. Your choice is stored in this browser for up to 180 days. Advertising consent remains denied.</p>'],
       ['8. Contact', `<p>LG-Platform SARL · ProTours<br>${address}<br>SIREN 949 853 394<br>${contact}</p>`],
     ],
   },
   fr: {
     title: 'Politique de confidentialité',
-    updated: 'Date d’entrée en vigueur : 11 novembre 2026',
+    updated: 'Dernière mise à jour : 1 décembre 2026',
     description: 'Comment LG-Platform traite les données personnelles liées aux demandes et réservations ProTours.',
     intro: 'LG-Platform SARL, qui exerce sous la marque ProTours, est responsable du traitement des données liées aux demandes et aux réservations ProTours.',
     sections: [
@@ -34,6 +35,7 @@ export const privacy = {
       ['5. Vos droits', `<p>Selon les conditions applicables, vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, ou vous opposer à leur traitement. Pour exercer vos droits, écrivez à ${contact}. Vous pouvez également adresser une réclamation à la ${cnil} ou à une autre autorité de contrôle compétente.</p>`],
       ['6. Sécurité des données', '<p>Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger les données contre l’accès non autorisé, l’utilisation abusive, la perte ou la destruction.</p>'],
       ['7. Modifications de cette politique', '<p>Nous publions ici les modifications de cette politique avec la nouvelle date d’entrée en vigueur.</p>'],
+      ['Préférences statistiques', '<p>Avec votre consentement, nous chargeons Google Tag Manager pour fournir des balises statistiques, notamment Google Analytics lorsqu’il est configuré. Ces balises peuvent traiter les pages consultées, les interactions et des informations sur votre appareil et votre navigateur, et déposer des cookies statistiques. Google reçoit les données collectées par ces balises. Les statistiques sont facultatives et bloquées avant votre accord. Vous pouvez les refuser ou retirer votre consentement avec Préférences de confidentialité en bas de page. Votre choix est conservé dans ce navigateur pendant 180 jours au maximum. Le consentement publicitaire reste refusé.</p>'],
       ['8. Contact', `<p>LG-Platform SARL · ProTours<br>${address}<br>SIREN 949 853 394<br>${contact}</p>`],
     ],
   },

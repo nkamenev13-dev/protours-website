@@ -268,3 +268,8 @@ h3 { font-size: 1.2rem; letter-spacing: -.015em; }
 @media (prefers-reduced-motion: reduce) {
   .card-art img { transition: none; }
 }
+.consent-banner:not([hidden]) { position: fixed; bottom: 1rem; left: 1rem; right: 1rem; z-index: 100; max-width: 46rem; margin-inline: auto; padding: 1.2rem; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 30px #0002; }
+.consent-banner p { margin: 0 0 1rem; }
+.consent-banner > div { display: flex; gap: .75rem; flex-wrap: wrap; }
+.consent-banner a { color: var(--red); }
+.cookie-settings { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; cursor: pointer; }
