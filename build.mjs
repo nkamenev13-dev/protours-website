@@ -39,13 +39,15 @@ const extraPhotos = {
 };
 const arrow = '<span aria-hidden="true">↗</span>';
 const brand = '<span class="brand-mark" aria-hidden="true">P<span>T</span></span><span>Pro<span class="brand-accent">Tours</span></span>';
-function responsiveImage(src, alt, lazy = false, sizes = '(max-width: 760px) calc(100vw - 32px), 60vw', priority = false) {
+function responsiveImage(src, alt, lazy = false, sizes = '(max-width: 760px) calc(100vw - 32px), 60vw', priority = false, compact = false) {
   const key = src.replace('../assets/', '');
   const optimized = imageManifest[key];
   const loading = lazy ? ' loading="lazy"' : '';
   if (!optimized) return `<img src="${src}" alt="${alt}"${loading} decoding="async">`;
-  const variants = optimized.variants;
-  return `<img src="../assets/${variants.at(-1).src}" srcset="${variants.map(v => `../assets/${v.src} ${v.width}w`).join(', ')}" sizes="${sizes}" alt="${alt}" width="${optimized.width}" height="${optimized.height}"${loading}${priority ? ' fetchpriority="high"' : ''} decoding="async">`;
+  const variants = compact ? optimized.cardVariants : optimized.variants;
+  const width = compact ? variants.at(-1).width : optimized.width;
+  const height = compact ? Math.round(width / 1.67) : optimized.height;
+  return `<img src="../assets/${variants.at(-1).src}" srcset="${variants.map(v => `../assets/${v.src} ${v.width}w`).join(', ')}" sizes="${sizes}" alt="${alt}" width="${width}" height="${height}"${loading}${priority ? ' fetchpriority="high"' : ''} decoding="async">`;
 }
 const image = (src, alt, lazy = false, width, height, priority = false) => responsiveImage(`../assets/${src}.jpg`, alt, lazy, '(max-width: 630px) calc(100vw - 32px), (max-width: 1050px) 50vw, 600px', priority);
 const tourImage = (slug, alt = '', lazy = false) => {
@@ -180,7 +182,7 @@ function gallery(t, lang, slug, title, compact = false) {
   const photos = importedTours[lang]?.[slug]?.photos;
   const pictures = photos?.length
     ? photos.map((src, i) => responsiveImage(src, compact ? '' : title, compact || i > 0,
-      compact ? '(max-width: 480px) calc(100vw - 32px), (max-width: 760px) 50vw, 400px' : '(max-width: 760px) calc(100vw - 32px), 65vw', !compact && i === 0))
+      compact ? '(max-width: 480px) calc(100vw - 32px), (max-width: 760px) 50vw, 400px' : '(max-width: 760px) calc(100vw - 32px), 65vw', !compact && i === 0, compact))
     : [tourImage(slug, compact ? '' : title, compact), ...(extraPhotos[slug] ?? []).map(src => image(src, compact ? '' : title, true))];
   return `<div class="photo-gallery ${compact ? 'card-art' : 'trip-gallery'}" data-gallery>
     <div class="photo-track" data-photo-track${pictures.length > 1 ? ` tabindex="0" aria-label="${t.galleryLabel}"` : ''}>${pictures.join('')}</div>

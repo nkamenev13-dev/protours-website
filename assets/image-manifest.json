@@ -19,6 +19,18 @@
         "width": 1280,
         "bytes": 227764
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/bruges-93b82faff636-card-480.webp",
+        "width": 480,
+        "bytes": 30654
+      },
+      {
+        "src": "optimized/bruges-93b82faff636-card-800.webp",
+        "width": 800,
+        "bytes": 86958
+      }
     ]
   },
   "calvados.jpg": {
@@ -40,6 +52,18 @@
         "src": "optimized/calvados-08099b1f1985-1280.webp",
         "width": 1280,
         "bytes": 284592
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/calvados-08099b1f1985-card-480.webp",
+        "width": 480,
+        "bytes": 44360
+      },
+      {
+        "src": "optimized/calvados-08099b1f1985-card-800.webp",
+        "width": 800,
+        "bytes": 113482
       }
     ]
   },
@@ -63,6 +87,18 @@
         "width": 1280,
         "bytes": 177656
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/cellar-bd65a42633d5-card-480.webp",
+        "width": 480,
+        "bytes": 29630
+      },
+      {
+        "src": "optimized/cellar-bd65a42633d5-card-800.webp",
+        "width": 800,
+        "bytes": 75166
+      }
     ]
   },
   "champagne.jpg": {
@@ -84,6 +120,18 @@
         "src": "optimized/champagne-c4f11117e17a-1280.webp",
         "width": 1280,
         "bytes": 203940
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/champagne-c4f11117e17a-card-480.webp",
+        "width": 480,
+        "bytes": 33390
+      },
+      {
+        "src": "optimized/champagne-c4f11117e17a-card-800.webp",
+        "width": 800,
+        "bytes": 86296
       }
     ]
   },
@@ -107,6 +155,18 @@
         "width": 1280,
         "bytes": 221300
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/coast-8a335017be06-card-480.webp",
+        "width": 480,
+        "bytes": 33804
+      },
+      {
+        "src": "optimized/coast-8a335017be06-card-800.webp",
+        "width": 800,
+        "bytes": 88776
+      }
     ]
   },
   "gallery/1/01.jpg": {
@@ -129,6 +189,18 @@
         "width": 1200,
         "bytes": 184628
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-01-46ad86f2f9c0-card-480.webp",
+        "width": 480,
+        "bytes": 34128
+      },
+      {
+        "src": "optimized/gallery-1-01-46ad86f2f9c0-card-800.webp",
+        "width": 800,
+        "bytes": 84232
+      }
     ]
   },
   "gallery/1/02.jpg": {
@@ -146,6 +218,18 @@
         "width": 800,
         "bytes": 81932
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-02-90573791db49-card-480.webp",
+        "width": 480,
+        "bytes": 30404
+      },
+      {
+        "src": "optimized/gallery-1-02-90573791db49-card-800.webp",
+        "width": 800,
+        "bytes": 74428
+      }
     ]
   },
   "gallery/1/03.jpg": {
@@ -162,6 +246,18 @@
         "src": "optimized/gallery-1-03-b650afa1c174-800.webp",
         "width": 800,
         "bytes": 51778
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-03-b650afa1c174-card-480.webp",
+        "width": 480,
+        "bytes": 23710
+      },
+      {
+        "src": "optimized/gallery-1-03-b650afa1c174-card-800.webp",
+        "width": 800,
+        "bytes": 46308
       }
     ]
   },
@@ -185,6 +281,18 @@
         "width": 1200,
         "bytes": 101110
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-04-4387d04da264-card-480.webp",
+        "width": 480,
+        "bytes": 22490
+      },
+      {
+        "src": "optimized/gallery-1-04-4387d04da264-card-800.webp",
+        "width": 800,
+        "bytes": 48948
+      }
     ]
   },
   "gallery/1/05.jpg": {
@@ -207,6 +315,18 @@
         "width": 1200,
         "bytes": 238324
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-05-ad9e3c39c84d-card-480.webp",
+        "width": 480,
+        "bytes": 38050
+      },
+      {
+        "src": "optimized/gallery-1-05-ad9e3c39c84d-card-800.webp",
+        "width": 800,
+        "bytes": 98942
+      }
     ]
   },
   "gallery/1/06.jpg": {
@@ -218,6 +338,13 @@
         "src": "optimized/gallery-1-06-82d3eac9f23c-480.webp",
         "width": 480,
         "bytes": 45958
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-06-82d3eac9f23c-card-480.webp",
+        "width": 480,
+        "bytes": 42902
       }
     ]
   },
@@ -241,6 +368,18 @@
         "width": 1200,
         "bytes": 122322
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-07-f12aed147553-card-480.webp",
+        "width": 480,
+        "bytes": 26936
+      },
+      {
+        "src": "optimized/gallery-1-07-f12aed147553-card-800.webp",
+        "width": 800,
+        "bytes": 61258
+      }
     ]
   },
   "gallery/1/08.jpg": {
@@ -262,6 +401,18 @@
         "src": "optimized/gallery-1-08-bfd5893fa7c8-1200.webp",
         "width": 1200,
         "bytes": 72752
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-08-bfd5893fa7c8-card-480.webp",
+        "width": 480,
+        "bytes": 17330
+      },
+      {
+        "src": "optimized/gallery-1-08-bfd5893fa7c8-card-800.webp",
+        "width": 800,
+        "bytes": 34474
       }
     ]
   },
@@ -285,6 +436,18 @@
         "width": 1200,
         "bytes": 140496
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-09-4eed73ca107b-card-480.webp",
+        "width": 480,
+        "bytes": 29554
+      },
+      {
+        "src": "optimized/gallery-1-09-4eed73ca107b-card-800.webp",
+        "width": 800,
+        "bytes": 66086
+      }
     ]
   },
   "gallery/1/10.jpg": {
@@ -306,6 +469,18 @@
         "src": "optimized/gallery-1-10-6365565f4f93-1200.webp",
         "width": 1200,
         "bytes": 107242
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-10-6365565f4f93-card-480.webp",
+        "width": 480,
+        "bytes": 29894
+      },
+      {
+        "src": "optimized/gallery-1-10-6365565f4f93-card-800.webp",
+        "width": 800,
+        "bytes": 58506
       }
     ]
   },
@@ -329,6 +504,18 @@
         "width": 1200,
         "bytes": 93808
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-11-e2049e73e417-card-480.webp",
+        "width": 480,
+        "bytes": 16768
+      },
+      {
+        "src": "optimized/gallery-1-11-e2049e73e417-card-800.webp",
+        "width": 800,
+        "bytes": 41648
+      }
     ]
   },
   "gallery/1/12.jpg": {
@@ -350,6 +537,18 @@
         "src": "optimized/gallery-1-12-a00686cde019-960.webp",
         "width": 960,
         "bytes": 304552
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-1-12-a00686cde019-card-480.webp",
+        "width": 480,
+        "bytes": 34432
+      },
+      {
+        "src": "optimized/gallery-1-12-a00686cde019-card-800.webp",
+        "width": 800,
+        "bytes": 92056
       }
     ]
   },
@@ -373,6 +572,18 @@
         "width": 1200,
         "bytes": 172250
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-01-170f26d9125e-card-480.webp",
+        "width": 480,
+        "bytes": 22584
+      },
+      {
+        "src": "optimized/gallery-2-01-170f26d9125e-card-800.webp",
+        "width": 800,
+        "bytes": 60354
+      }
     ]
   },
   "gallery/2/02.jpg": {
@@ -394,6 +605,18 @@
         "src": "optimized/gallery-2-02-2cd25234fd05-1200.webp",
         "width": 1200,
         "bytes": 336032
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-02-2cd25234fd05-card-480.webp",
+        "width": 480,
+        "bytes": 31538
+      },
+      {
+        "src": "optimized/gallery-2-02-2cd25234fd05-card-800.webp",
+        "width": 800,
+        "bytes": 90506
       }
     ]
   },
@@ -417,6 +640,18 @@
         "width": 1200,
         "bytes": 349142
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-03-4a0c067c10ce-card-480.webp",
+        "width": 480,
+        "bytes": 34470
+      },
+      {
+        "src": "optimized/gallery-2-03-4a0c067c10ce-card-800.webp",
+        "width": 800,
+        "bytes": 93872
+      }
     ]
   },
   "gallery/2/04.jpg": {
@@ -438,6 +673,18 @@
         "src": "optimized/gallery-2-04-c754aeed82dc-1200.webp",
         "width": 1200,
         "bytes": 167098
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-04-c754aeed82dc-card-480.webp",
+        "width": 480,
+        "bytes": 21592
+      },
+      {
+        "src": "optimized/gallery-2-04-c754aeed82dc-card-800.webp",
+        "width": 800,
+        "bytes": 58608
       }
     ]
   },
@@ -461,6 +708,18 @@
         "width": 1200,
         "bytes": 97234
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-05-527b58d663db-card-480.webp",
+        "width": 480,
+        "bytes": 12450
+      },
+      {
+        "src": "optimized/gallery-2-05-527b58d663db-card-800.webp",
+        "width": 800,
+        "bytes": 30468
+      }
     ]
   },
   "gallery/2/06.jpg": {
@@ -482,6 +741,18 @@
         "src": "optimized/gallery-2-06-70607ca847d4-1200.webp",
         "width": 1200,
         "bytes": 401072
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-06-70607ca847d4-card-480.webp",
+        "width": 480,
+        "bytes": 29906
+      },
+      {
+        "src": "optimized/gallery-2-06-70607ca847d4-card-800.webp",
+        "width": 800,
+        "bytes": 79468
       }
     ]
   },
@@ -505,6 +776,18 @@
         "width": 1200,
         "bytes": 135050
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-07-6425a408b151-card-480.webp",
+        "width": 480,
+        "bytes": 27444
+      },
+      {
+        "src": "optimized/gallery-2-07-6425a408b151-card-800.webp",
+        "width": 800,
+        "bytes": 63418
+      }
     ]
   },
   "gallery/2/08.jpg": {
@@ -526,6 +809,18 @@
         "src": "optimized/gallery-2-08-75d2b452469d-1200.webp",
         "width": 1200,
         "bytes": 280478
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-08-75d2b452469d-card-480.webp",
+        "width": 480,
+        "bytes": 14234
+      },
+      {
+        "src": "optimized/gallery-2-08-75d2b452469d-card-800.webp",
+        "width": 800,
+        "bytes": 40270
       }
     ]
   },
@@ -549,6 +844,18 @@
         "width": 1200,
         "bytes": 168508
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-09-9ed1f5c16079-card-480.webp",
+        "width": 480,
+        "bytes": 26260
+      },
+      {
+        "src": "optimized/gallery-2-09-9ed1f5c16079-card-800.webp",
+        "width": 800,
+        "bytes": 65132
+      }
     ]
   },
   "gallery/2/10.jpg": {
@@ -570,6 +877,18 @@
         "src": "optimized/gallery-2-10-b9f505277875-1200.webp",
         "width": 1200,
         "bytes": 369614
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-10-b9f505277875-card-480.webp",
+        "width": 480,
+        "bytes": 26166
+      },
+      {
+        "src": "optimized/gallery-2-10-b9f505277875-card-800.webp",
+        "width": 800,
+        "bytes": 67304
       }
     ]
   },
@@ -593,6 +912,18 @@
         "width": 1200,
         "bytes": 352676
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-11-593dbd36b002-card-480.webp",
+        "width": 480,
+        "bytes": 49570
+      },
+      {
+        "src": "optimized/gallery-2-11-593dbd36b002-card-800.webp",
+        "width": 800,
+        "bytes": 133020
+      }
     ]
   },
   "gallery/2/12.jpg": {
@@ -614,6 +945,18 @@
         "src": "optimized/gallery-2-12-403a914a6cc2-1200.webp",
         "width": 1200,
         "bytes": 330890
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-2-12-403a914a6cc2-card-480.webp",
+        "width": 480,
+        "bytes": 36068
+      },
+      {
+        "src": "optimized/gallery-2-12-403a914a6cc2-card-800.webp",
+        "width": 800,
+        "bytes": 100042
       }
     ]
   },
@@ -637,6 +980,18 @@
         "width": 960,
         "bytes": 120130
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-01-731f3c2b9c33-card-480.webp",
+        "width": 480,
+        "bytes": 18302
+      },
+      {
+        "src": "optimized/gallery-3-01-731f3c2b9c33-card-800.webp",
+        "width": 800,
+        "bytes": 49198
+      }
     ]
   },
   "gallery/3/02.jpg": {
@@ -658,6 +1013,18 @@
         "src": "optimized/gallery-3-02-96f76dd371b8-960.webp",
         "width": 960,
         "bytes": 221720
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-02-96f76dd371b8-card-480.webp",
+        "width": 480,
+        "bytes": 28142
+      },
+      {
+        "src": "optimized/gallery-3-02-96f76dd371b8-card-800.webp",
+        "width": 800,
+        "bytes": 75724
       }
     ]
   },
@@ -681,6 +1048,18 @@
         "width": 960,
         "bytes": 316628
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-03-3ce6a06644db-card-480.webp",
+        "width": 480,
+        "bytes": 42330
+      },
+      {
+        "src": "optimized/gallery-3-03-3ce6a06644db-card-800.webp",
+        "width": 800,
+        "bytes": 113912
+      }
     ]
   },
   "gallery/3/04.jpg": {
@@ -702,6 +1081,18 @@
         "src": "optimized/gallery-3-04-f7f7005def42-960.webp",
         "width": 960,
         "bytes": 240646
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-04-f7f7005def42-card-480.webp",
+        "width": 480,
+        "bytes": 28776
+      },
+      {
+        "src": "optimized/gallery-3-04-f7f7005def42-card-800.webp",
+        "width": 800,
+        "bytes": 85004
       }
     ]
   },
@@ -725,6 +1116,18 @@
         "width": 960,
         "bytes": 115162
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-05-b7c06fdba604-card-480.webp",
+        "width": 480,
+        "bytes": 21286
+      },
+      {
+        "src": "optimized/gallery-3-05-b7c06fdba604-card-800.webp",
+        "width": 800,
+        "bytes": 50692
+      }
     ]
   },
   "gallery/3/06.jpg": {
@@ -746,6 +1149,18 @@
         "src": "optimized/gallery-3-06-28319685081f-960.webp",
         "width": 960,
         "bytes": 212360
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-06-28319685081f-card-480.webp",
+        "width": 480,
+        "bytes": 27508
+      },
+      {
+        "src": "optimized/gallery-3-06-28319685081f-card-800.webp",
+        "width": 800,
+        "bytes": 71752
       }
     ]
   },
@@ -769,6 +1184,18 @@
         "width": 960,
         "bytes": 343120
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-07-b492c6ee35f8-card-480.webp",
+        "width": 480,
+        "bytes": 38338
+      },
+      {
+        "src": "optimized/gallery-3-07-b492c6ee35f8-card-800.webp",
+        "width": 800,
+        "bytes": 107116
+      }
     ]
   },
   "gallery/3/08.jpg": {
@@ -790,6 +1217,18 @@
         "src": "optimized/gallery-3-08-54db3711d1c3-960.webp",
         "width": 960,
         "bytes": 170632
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-08-54db3711d1c3-card-480.webp",
+        "width": 480,
+        "bytes": 25828
+      },
+      {
+        "src": "optimized/gallery-3-08-54db3711d1c3-card-800.webp",
+        "width": 800,
+        "bytes": 58478
       }
     ]
   },
@@ -813,6 +1252,18 @@
         "width": 960,
         "bytes": 219448
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-09-20fa358a3604-card-480.webp",
+        "width": 480,
+        "bytes": 34366
+      },
+      {
+        "src": "optimized/gallery-3-09-20fa358a3604-card-800.webp",
+        "width": 800,
+        "bytes": 81702
+      }
     ]
   },
   "gallery/3/10.jpg": {
@@ -834,6 +1285,18 @@
         "src": "optimized/gallery-3-10-da9f7c83f91f-960.webp",
         "width": 960,
         "bytes": 249714
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-10-da9f7c83f91f-card-480.webp",
+        "width": 480,
+        "bytes": 33914
+      },
+      {
+        "src": "optimized/gallery-3-10-da9f7c83f91f-card-800.webp",
+        "width": 800,
+        "bytes": 83612
       }
     ]
   },
@@ -857,6 +1320,18 @@
         "width": 1200,
         "bytes": 172322
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-11-3715c0377fba-card-480.webp",
+        "width": 480,
+        "bytes": 33020
+      },
+      {
+        "src": "optimized/gallery-3-11-3715c0377fba-card-800.webp",
+        "width": 800,
+        "bytes": 77980
+      }
     ]
   },
   "gallery/3/12.jpg": {
@@ -878,6 +1353,18 @@
         "src": "optimized/gallery-3-12-2652ab351665-960.webp",
         "width": 960,
         "bytes": 306398
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-3-12-2652ab351665-card-480.webp",
+        "width": 480,
+        "bytes": 45114
+      },
+      {
+        "src": "optimized/gallery-3-12-2652ab351665-card-800.webp",
+        "width": 800,
+        "bytes": 115862
       }
     ]
   },
@@ -901,6 +1388,18 @@
         "width": 960,
         "bytes": 120130
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-01-a4532874adbf-card-480.webp",
+        "width": 480,
+        "bytes": 18302
+      },
+      {
+        "src": "optimized/gallery-4-01-a4532874adbf-card-800.webp",
+        "width": 800,
+        "bytes": 49198
+      }
     ]
   },
   "gallery/4/02.jpg": {
@@ -922,6 +1421,18 @@
         "src": "optimized/gallery-4-02-e052199ef50d-960.webp",
         "width": 960,
         "bytes": 221720
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-02-e052199ef50d-card-480.webp",
+        "width": 480,
+        "bytes": 28142
+      },
+      {
+        "src": "optimized/gallery-4-02-e052199ef50d-card-800.webp",
+        "width": 800,
+        "bytes": 75724
       }
     ]
   },
@@ -945,6 +1456,18 @@
         "width": 960,
         "bytes": 316628
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-03-99c443c6ae51-card-480.webp",
+        "width": 480,
+        "bytes": 42330
+      },
+      {
+        "src": "optimized/gallery-4-03-99c443c6ae51-card-800.webp",
+        "width": 800,
+        "bytes": 113912
+      }
     ]
   },
   "gallery/4/04.jpg": {
@@ -966,6 +1489,18 @@
         "src": "optimized/gallery-4-04-3861306bd9f4-960.webp",
         "width": 960,
         "bytes": 240646
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-04-3861306bd9f4-card-480.webp",
+        "width": 480,
+        "bytes": 28776
+      },
+      {
+        "src": "optimized/gallery-4-04-3861306bd9f4-card-800.webp",
+        "width": 800,
+        "bytes": 85004
       }
     ]
   },
@@ -989,6 +1524,18 @@
         "width": 960,
         "bytes": 115162
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-05-61edbc8ad7e4-card-480.webp",
+        "width": 480,
+        "bytes": 21286
+      },
+      {
+        "src": "optimized/gallery-4-05-61edbc8ad7e4-card-800.webp",
+        "width": 800,
+        "bytes": 50692
+      }
     ]
   },
   "gallery/4/06.jpg": {
@@ -1010,6 +1557,18 @@
         "src": "optimized/gallery-4-06-da32007521a3-960.webp",
         "width": 960,
         "bytes": 212360
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-06-da32007521a3-card-480.webp",
+        "width": 480,
+        "bytes": 27508
+      },
+      {
+        "src": "optimized/gallery-4-06-da32007521a3-card-800.webp",
+        "width": 800,
+        "bytes": 71752
       }
     ]
   },
@@ -1033,6 +1592,18 @@
         "width": 960,
         "bytes": 343120
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-07-1d2007663156-card-480.webp",
+        "width": 480,
+        "bytes": 38338
+      },
+      {
+        "src": "optimized/gallery-4-07-1d2007663156-card-800.webp",
+        "width": 800,
+        "bytes": 107116
+      }
     ]
   },
   "gallery/4/08.jpg": {
@@ -1054,6 +1625,18 @@
         "src": "optimized/gallery-4-08-d8f5c8f6a27d-960.webp",
         "width": 960,
         "bytes": 260234
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-08-d8f5c8f6a27d-card-480.webp",
+        "width": 480,
+        "bytes": 32152
+      },
+      {
+        "src": "optimized/gallery-4-08-d8f5c8f6a27d-card-800.webp",
+        "width": 800,
+        "bytes": 77756
       }
     ]
   },
@@ -1077,6 +1660,18 @@
         "width": 960,
         "bytes": 135150
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-09-ba63cf6cc800-card-480.webp",
+        "width": 480,
+        "bytes": 23002
+      },
+      {
+        "src": "optimized/gallery-4-09-ba63cf6cc800-card-800.webp",
+        "width": 800,
+        "bytes": 48464
+      }
     ]
   },
   "gallery/4/10.jpg": {
@@ -1098,6 +1693,18 @@
         "src": "optimized/gallery-4-10-c69fa24803c7-960.webp",
         "width": 960,
         "bytes": 168508
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-10-c69fa24803c7-card-480.webp",
+        "width": 480,
+        "bytes": 22412
+      },
+      {
+        "src": "optimized/gallery-4-10-c69fa24803c7-card-800.webp",
+        "width": 800,
+        "bytes": 56434
       }
     ]
   },
@@ -1121,6 +1728,18 @@
         "width": 960,
         "bytes": 168812
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-11-cac9fffa559a-card-480.webp",
+        "width": 480,
+        "bytes": 31416
+      },
+      {
+        "src": "optimized/gallery-4-11-cac9fffa559a-card-800.webp",
+        "width": 800,
+        "bytes": 73054
+      }
     ]
   },
   "gallery/4/12.jpg": {
@@ -1142,6 +1761,18 @@
         "src": "optimized/gallery-4-12-0098ba8e05a6-960.webp",
         "width": 960,
         "bytes": 238024
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-12-0098ba8e05a6-card-480.webp",
+        "width": 480,
+        "bytes": 36488
+      },
+      {
+        "src": "optimized/gallery-4-12-0098ba8e05a6-card-800.webp",
+        "width": 800,
+        "bytes": 91878
       }
     ]
   },
@@ -1165,6 +1796,18 @@
         "width": 960,
         "bytes": 72530
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-13-35762577bf69-card-480.webp",
+        "width": 480,
+        "bytes": 17272
+      },
+      {
+        "src": "optimized/gallery-4-13-35762577bf69-card-800.webp",
+        "width": 800,
+        "bytes": 38340
+      }
     ]
   },
   "gallery/4/14.jpg": {
@@ -1186,6 +1829,18 @@
         "src": "optimized/gallery-4-14-addaacbc5bed-960.webp",
         "width": 960,
         "bytes": 212242
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-14-addaacbc5bed-card-480.webp",
+        "width": 480,
+        "bytes": 29866
+      },
+      {
+        "src": "optimized/gallery-4-14-addaacbc5bed-card-800.webp",
+        "width": 800,
+        "bytes": 77062
       }
     ]
   },
@@ -1209,6 +1864,18 @@
         "width": 960,
         "bytes": 242534
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-4-15-4c75a90baeda-card-480.webp",
+        "width": 480,
+        "bytes": 37730
+      },
+      {
+        "src": "optimized/gallery-4-15-4c75a90baeda-card-800.webp",
+        "width": 800,
+        "bytes": 87136
+      }
     ]
   },
   "gallery/5/01.jpg": {
@@ -1230,6 +1897,18 @@
         "src": "optimized/gallery-5-01-8d6459a5a55f-1200.webp",
         "width": 1200,
         "bytes": 170394
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-5-01-8d6459a5a55f-card-480.webp",
+        "width": 480,
+        "bytes": 33702
+      },
+      {
+        "src": "optimized/gallery-5-01-8d6459a5a55f-card-800.webp",
+        "width": 800,
+        "bytes": 77476
       }
     ]
   },
@@ -1253,6 +1932,18 @@
         "width": 1200,
         "bytes": 272554
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-5-02-fbd38cca0ca2-card-480.webp",
+        "width": 480,
+        "bytes": 38652
+      },
+      {
+        "src": "optimized/gallery-5-02-fbd38cca0ca2-card-800.webp",
+        "width": 800,
+        "bytes": 106674
+      }
     ]
   },
   "gallery/5/03.jpg": {
@@ -1274,6 +1965,18 @@
         "src": "optimized/gallery-5-03-343032547319-960.webp",
         "width": 960,
         "bytes": 161996
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-5-03-343032547319-card-480.webp",
+        "width": 480,
+        "bytes": 31372
+      },
+      {
+        "src": "optimized/gallery-5-03-343032547319-card-800.webp",
+        "width": 800,
+        "bytes": 76234
       }
     ]
   },
@@ -1297,6 +2000,18 @@
         "width": 960,
         "bytes": 230064
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-5-04-ba9166abcf70-card-480.webp",
+        "width": 480,
+        "bytes": 37186
+      },
+      {
+        "src": "optimized/gallery-5-04-ba9166abcf70-card-800.webp",
+        "width": 800,
+        "bytes": 92180
+      }
     ]
   },
   "gallery/5/05.jpg": {
@@ -1318,6 +2033,18 @@
         "src": "optimized/gallery-5-05-ebafb5a38d8a-1200.webp",
         "width": 1200,
         "bytes": 144410
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-5-05-ebafb5a38d8a-card-480.webp",
+        "width": 480,
+        "bytes": 24362
+      },
+      {
+        "src": "optimized/gallery-5-05-ebafb5a38d8a-card-800.webp",
+        "width": 800,
+        "bytes": 59852
       }
     ]
   },
@@ -1341,6 +2068,18 @@
         "width": 1200,
         "bytes": 116622
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-5-06-ea178e058c1d-card-480.webp",
+        "width": 480,
+        "bytes": 32408
+      },
+      {
+        "src": "optimized/gallery-5-06-ea178e058c1d-card-800.webp",
+        "width": 800,
+        "bytes": 65050
+      }
     ]
   },
   "gallery/5/07.jpg": {
@@ -1362,6 +2101,18 @@
         "src": "optimized/gallery-5-07-8eba7df2c9b3-907.webp",
         "width": 907,
         "bytes": 63244
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-5-07-8eba7df2c9b3-card-480.webp",
+        "width": 480,
+        "bytes": 16130
+      },
+      {
+        "src": "optimized/gallery-5-07-8eba7df2c9b3-card-800.webp",
+        "width": 800,
+        "bytes": 29054
       }
     ]
   },
@@ -1385,6 +2136,18 @@
         "width": 1200,
         "bytes": 228294
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-5-08-63316b69660b-card-480.webp",
+        "width": 480,
+        "bytes": 36260
+      },
+      {
+        "src": "optimized/gallery-5-08-63316b69660b-card-800.webp",
+        "width": 800,
+        "bytes": 94522
+      }
     ]
   },
   "gallery/6/01.jpg": {
@@ -1406,6 +2169,18 @@
         "src": "optimized/gallery-6-01-ff1536dafbe1-1200.webp",
         "width": 1200,
         "bytes": 242738
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-6-01-ff1536dafbe1-card-480.webp",
+        "width": 480,
+        "bytes": 30632
+      },
+      {
+        "src": "optimized/gallery-6-01-ff1536dafbe1-card-800.webp",
+        "width": 800,
+        "bytes": 85874
       }
     ]
   },
@@ -1429,6 +2204,18 @@
         "width": 1200,
         "bytes": 202706
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-6-02-493732c49316-card-480.webp",
+        "width": 480,
+        "bytes": 33512
+      },
+      {
+        "src": "optimized/gallery-6-02-493732c49316-card-800.webp",
+        "width": 800,
+        "bytes": 82990
+      }
     ]
   },
   "gallery/6/03.jpg": {
@@ -1450,6 +2237,18 @@
         "src": "optimized/gallery-6-03-8e3872f41e9d-1200.webp",
         "width": 1200,
         "bytes": 164960
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-6-03-8e3872f41e9d-card-480.webp",
+        "width": 480,
+        "bytes": 25094
+      },
+      {
+        "src": "optimized/gallery-6-03-8e3872f41e9d-card-800.webp",
+        "width": 800,
+        "bytes": 62872
       }
     ]
   },
@@ -1473,6 +2272,18 @@
         "width": 1200,
         "bytes": 160968
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-6-04-9141f56d71f0-card-480.webp",
+        "width": 480,
+        "bytes": 23924
+      },
+      {
+        "src": "optimized/gallery-6-04-9141f56d71f0-card-800.webp",
+        "width": 800,
+        "bytes": 60500
+      }
     ]
   },
   "gallery/6/05.jpg": {
@@ -1494,6 +2305,18 @@
         "src": "optimized/gallery-6-05-b1d09677043e-1200.webp",
         "width": 1200,
         "bytes": 129534
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-6-05-b1d09677043e-card-480.webp",
+        "width": 480,
+        "bytes": 22108
+      },
+      {
+        "src": "optimized/gallery-6-05-b1d09677043e-card-800.webp",
+        "width": 800,
+        "bytes": 54920
       }
     ]
   },
@@ -1517,6 +2340,18 @@
         "width": 1200,
         "bytes": 188592
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-6-06-6311c948a109-card-480.webp",
+        "width": 480,
+        "bytes": 31878
+      },
+      {
+        "src": "optimized/gallery-6-06-6311c948a109-card-800.webp",
+        "width": 800,
+        "bytes": 79090
+      }
     ]
   },
   "gallery/6/07.jpg": {
@@ -1538,6 +2373,18 @@
         "src": "optimized/gallery-6-07-a40adaf2bce4-1200.webp",
         "width": 1200,
         "bytes": 177426
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-6-07-a40adaf2bce4-card-480.webp",
+        "width": 480,
+        "bytes": 36730
+      },
+      {
+        "src": "optimized/gallery-6-07-a40adaf2bce4-card-800.webp",
+        "width": 800,
+        "bytes": 85400
       }
     ]
   },
@@ -1561,6 +2408,18 @@
         "width": 1200,
         "bytes": 166636
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-6-08-c816f9c12edd-card-480.webp",
+        "width": 480,
+        "bytes": 27124
+      },
+      {
+        "src": "optimized/gallery-6-08-c816f9c12edd-card-800.webp",
+        "width": 800,
+        "bytes": 70566
+      }
     ]
   },
   "gallery/6/09.jpg": {
@@ -1582,6 +2441,18 @@
         "src": "optimized/gallery-6-09-0c30b0635e17-1200.webp",
         "width": 1200,
         "bytes": 155872
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-6-09-0c30b0635e17-card-480.webp",
+        "width": 480,
+        "bytes": 24958
+      },
+      {
+        "src": "optimized/gallery-6-09-0c30b0635e17-card-800.webp",
+        "width": 800,
+        "bytes": 61574
       }
     ]
   },
@@ -1605,6 +2476,18 @@
         "width": 1200,
         "bytes": 242242
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-6-10-2912d970220d-card-480.webp",
+        "width": 480,
+        "bytes": 34924
+      },
+      {
+        "src": "optimized/gallery-6-10-2912d970220d-card-800.webp",
+        "width": 800,
+        "bytes": 90498
+      }
     ]
   },
   "gallery/6/11.jpg": {
@@ -1626,6 +2509,18 @@
         "src": "optimized/gallery-6-11-9c95040d319d-1200.webp",
         "width": 1200,
         "bytes": 206316
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/gallery-6-11-9c95040d319d-card-480.webp",
+        "width": 480,
+        "bytes": 33298
+      },
+      {
+        "src": "optimized/gallery-6-11-9c95040d319d-card-800.webp",
+        "width": 800,
+        "bytes": 83942
       }
     ]
   },
@@ -1649,6 +2544,18 @@
         "width": 1280,
         "bytes": 314050
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/giverny-f9f254a802c7-card-480.webp",
+        "width": 480,
+        "bytes": 48658
+      },
+      {
+        "src": "optimized/giverny-f9f254a802c7-card-800.webp",
+        "width": 800,
+        "bytes": 133496
+      }
     ]
   },
   "loire.jpg": {
@@ -1670,6 +2577,18 @@
         "src": "optimized/loire-2f0e6d7f6f8e-1280.webp",
         "width": 1280,
         "bytes": 222750
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/loire-2f0e6d7f6f8e-card-480.webp",
+        "width": 480,
+        "bytes": 32376
+      },
+      {
+        "src": "optimized/loire-2f0e6d7f6f8e-card-800.webp",
+        "width": 800,
+        "bytes": 85992
       }
     ]
   },
@@ -1693,6 +2612,18 @@
         "width": 1254,
         "bytes": 228204
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/mont-54ff23bb21a7-card-480.webp",
+        "width": 480,
+        "bytes": 28022
+      },
+      {
+        "src": "optimized/mont-54ff23bb21a7-card-800.webp",
+        "width": 800,
+        "bytes": 74372
+      }
     ]
   },
   "normandy.jpg": {
@@ -1714,6 +2645,18 @@
         "src": "optimized/normandy-8dc6b19098f8-1254.webp",
         "width": 1254,
         "bytes": 318418
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/normandy-8dc6b19098f8-card-480.webp",
+        "width": 480,
+        "bytes": 36182
+      },
+      {
+        "src": "optimized/normandy-8dc6b19098f8-card-800.webp",
+        "width": 800,
+        "bytes": 96068
       }
     ]
   },
@@ -1737,6 +2680,18 @@
         "width": 1280,
         "bytes": 179214
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/paris-690541237a11-card-480.webp",
+        "width": 480,
+        "bytes": 26928
+      },
+      {
+        "src": "optimized/paris-690541237a11-card-800.webp",
+        "width": 800,
+        "bytes": 71934
+      }
     ]
   },
   "rouen.jpg": {
@@ -1758,6 +2713,18 @@
         "src": "optimized/rouen-8bf7b833310e-1280.webp",
         "width": 1280,
         "bytes": 278800
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/rouen-8bf7b833310e-card-480.webp",
+        "width": 480,
+        "bytes": 44796
+      },
+      {
+        "src": "optimized/rouen-8bf7b833310e-card-800.webp",
+        "width": 800,
+        "bytes": 114098
       }
     ]
   },
@@ -1781,6 +2748,18 @@
         "width": 1280,
         "bytes": 210044
       }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/transfer-be104a7d4d4f-card-480.webp",
+        "width": 480,
+        "bytes": 35382
+      },
+      {
+        "src": "optimized/transfer-be104a7d4d4f-card-800.webp",
+        "width": 800,
+        "bytes": 87758
+      }
     ]
   },
   "versailles.jpg": {
@@ -1802,6 +2781,18 @@
         "src": "optimized/versailles-dc5bcaf2026c-1280.webp",
         "width": 1280,
         "bytes": 198080
+      }
+    ],
+    "cardVariants": [
+      {
+        "src": "optimized/versailles-dc5bcaf2026c-card-480.webp",
+        "width": 480,
+        "bytes": 29968
+      },
+      {
+        "src": "optimized/versailles-dc5bcaf2026c-card-800.webp",
+        "width": 800,
+        "bytes": 79100
       }
     ]
   }

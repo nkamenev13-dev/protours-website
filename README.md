@@ -33,7 +33,7 @@ and `assets/image-manifest.json` are committed so production builds have no imag
 After adding or replacing a photo, install `sharp` locally (`npm install --no-save sharp`), run
 `node optimize-images.mjs`, rebuild and commit variants and manifest with the source photo.
 Generated filenames include a content hash and are cached for a year. HTML/CSS/JS use
-revalidation and gzip. Photos have intrinsic dimensions and responsive `srcset`/`sizes`;
+`no-cache` and gzip. Catalogue cards have separate cropped previews. Photos have intrinsic dimensions and responsive `srcset`/`sizes`;
 the first hero/tour photo is eager with high priority and subsequent photos are lazy-loaded.
 New remote sheet photos still work, but should be downloaded to the local gallery and processed
 to receive these optimizations.

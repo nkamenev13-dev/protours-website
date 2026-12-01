@@ -1,4 +1,4 @@
-import { readdir, readFile, mkdir, writeFile } from 'node:fs/promises';
+import { readdir, readFile, mkdir, writeFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
@@ -22,13 +22,23 @@ export async function optimizeImages(sharp) {
       const width = rotated ? metadata.height : metadata.width;
       const height = rotated ? metadata.width : metadata.height;
       const variants = [];
-      for (const size of [...new Set([480, 800, 1280].map(value => Math.min(value, width)))]) {
-        const name = `${key.replace(/\.[^.]+$/, '').replaceAll('/', '-')}-${hash}-${size}.webp`;
-        const buffer = await sharp(input).rotate().resize({ width: size, withoutEnlargement: true }).webp({ quality: 78, effort: 5 }).toBuffer();
-        await writeFile(new URL(name, output), buffer);
-        variants.push({ src: `optimized/${name}`, width: size, bytes: buffer.length });
+      const cardVariants = [];
+      async function generate(size, card = false) {
+        const name = `${key.replace(/\.[^.]+$/, '').replaceAll('/', '-')}-${hash}${card ? '-card' : ''}-${size}.webp`;
+        const target = new URL(name, output);
+        let info = await stat(target).catch(() => null);
+        if (!info) {
+          const buffer = await sharp(input).rotate().resize({ width: size, ...(card ? { height: Math.round(size / 1.67), fit: 'cover' } : {}), withoutEnlargement: true }).webp({ quality: 78, effort: 5 }).toBuffer();
+          await writeFile(target, buffer);
+          info = { size: buffer.length };
+        }
+        return { src: `optimized/${name}`, width: size, bytes: info.size };
       }
-      manifest[key] = { width, height, originalBytes: input.length, variants };
+      for (const size of [...new Set([480, 800, 1280].map(value => Math.min(value, width)))]) {
+        variants.push(await generate(size));
+      }
+      for (const size of [...new Set([480, 800].map(value => Math.min(value, width)))]) cardVariants.push(await generate(size, true));
+      manifest[key] = { width, height, originalBytes: input.length, variants, cardVariants };
     }
   }
   await visit(assets);

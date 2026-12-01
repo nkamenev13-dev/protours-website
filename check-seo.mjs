@@ -40,6 +40,11 @@ try {
       for (const [, language, target] of alternates) {
         assert(urls.includes(target), `hreflang ${language} missing from sitemap: ${target}`);
       }
+      for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+        const target = new URL(href.replaceAll('&amp;', '&'), url);
+        if (target.origin !== canonicalOrigin || target.pathname.startsWith('/assets/')) continue;
+        assert(urls.includes(target.origin + target.pathname), `Internal link to noncanonical URL: ${href}`);
+      }
       const images = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0]);
       for (const image of images) if (image.includes('/optimized/')) {
         assert(/width="\d+"/.test(image) && /height="\d+"/.test(image), 'Missing image dimensions');
@@ -97,7 +102,7 @@ try {
   });
   // Every referenced generated image must exist and use immutable caching.
   const manifest = JSON.parse(await readFile(new URL('./assets/image-manifest.json', import.meta.url), 'utf8'));
-  for (const image of Object.values(manifest)) for (const variant of image.variants) {
+  for (const image of Object.values(manifest)) for (const variant of [...image.variants, ...(image.cardVariants ?? [])]) {
     await check(variant.src, async () => {
       const r = await fetch(`${base}/assets/${variant.src}`, { method: 'HEAD' });
       assert.equal(r.status, 200);
