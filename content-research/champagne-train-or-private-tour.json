@@ -1,0 +1,76 @@
+{
+  "topic": "Из Парижа в Шампань: поезд или частный тур?",
+  "researchDate": "2026-12-01",
+  "slug": "champagne-from-paris-train-or-private-tour",
+  "intent": "Informational comparison: decide how to organise a Champagne day trip before booking transport and visits.",
+  "audience": "Travellers staying in Paris, comparing an independent rail day with a private door-to-door excursion; tours themselves are in English.",
+  "targetTour": "/en/champagne.html",
+  "keywordResearch": {
+    "method": "EN/FR web search results and official transport/tourism sources; not a controlled Google country/device rank-tracking study.",
+    "monthlySearchVolume": null,
+    "keywordDifficulty": null,
+    "quantitativeDemandStatus": "Not measured: no keyword-volume tool was used. Search-result presence does not establish traffic volume or ranking opportunity.",
+    "en": {
+      "primaryCluster": ["Champagne day trip from Paris train or tour", "Paris to Champagne train vs private tour"],
+      "supportingQueries": ["Paris to Reims by train", "Paris to Epernay by train", "Champagne without a car", "Reims or Champagne-Ardenne TGV", "Champagne day trip cost"]
+    },
+    "fr": {
+      "primaryCluster": ["Champagne depuis Paris train ou excursion privée", "visiter la Champagne en train depuis Paris"],
+      "supportingQueries": ["Paris Reims en train", "Paris Épernay en train", "visiter la Champagne sans voiture", "gare Reims ou Champagne-Ardenne TGV", "budget journée Champagne"]
+    }
+  },
+  "searchObservations": [
+    "EN results contain train guides, train-versus-tour comparisons and commercial tours.",
+    "FR results mix rail itineraries and commercial excursions; transport/planning intent should remain distinct from the service page.",
+    "Competing comparisons discuss local transport and combining towns. The article should add practical distinctions rather than rewrite them.",
+    "No claims about exact Google positions, search volumes or guaranteed ranking are made."
+  ],
+  "competitorSamples": [
+    "https://champagnedaytoursfromparis.com/guides/champagne-day-trip-from-paris-vs-train-to-reims/",
+    "https://www.citybreakgeek.com/paris/champagne-day-trip/",
+    "https://www.geocalia.com/fr/france/grand-est/reims/circuits/deux-capitales-du-champagne-en-train"
+  ],
+  "outline": [
+    "Give an immediate balanced recommendation and comparison table",
+    "Explain rail arrivals, approximate journey times and the two different Reims-area stations",
+    "Explain the last mile and offer a train-plus-local-tour option",
+    "Compare a complete daily budget without invented fares or savings",
+    "Give feasible day-plan sketches without unverified clock times",
+    "Explain confirmed ProTours inclusions and distinguish a boutique stop from a cellar tour",
+    "Answer practical questions and link to the current service page"
+  ],
+  "factChecks": [
+    {
+      "fact": "Paris to Reims is around 45 minutes on fast direct TGV services; not a promise for every departure or a hotel-to-hotel time.",
+      "source": "https://www.sncf-connect.com/train/trajet/paris/reims"
+    },
+    {
+      "fact": "Épernay tourism quotes approximately 1h20 from Paris-Est to Épernay; actual departure must be checked.",
+      "source": "https://www.epernay-tourisme.com/en/stay/transport-epernay-champagne/how-to-get-to-the-champagne-region/"
+    },
+    {
+      "fact": "Champagne-Ardenne TGV is near Bezannes, outside central Reims. It is not the central Reims station.",
+      "source": "https://www.sncf-connect.com/en-en/stations/champagne-ardenne-tgv"
+    },
+    {
+      "fact": "Advance reservations are important for guided house visits and tastings; town-to-town rail does not reserve visits.",
+      "source": "https://www.epernay-tourisme.com/en/day-trip-to-epernay-and-reims-from-paris/"
+    },
+    {
+      "fact": "ProTours programme: Paris hotel pickup/drop-off; Leclerc Briant visit/tasting; Hautvillers, Avenue de Champagne and Reims Cathedral; boutique stops are not automatically cellar tours; optional tastings cost extra.",
+      "source": "tour-catalogue.csv, tour 1: Full Description, Itinerary and inclusions; user previously designated the table as source of truth."
+    }
+  ],
+  "editorialRules": [
+    "No fabricated first-hand anecdotes, customer quotations, visit guarantees or preferred rail fares.",
+    "No fixed tour price duplicated into the article: link to the current group-size calculator.",
+    "Do not imply all visits are private just because transport/tour party is private.",
+    "Treat timing and cost comparisons as planning guidance, not measured savings.",
+    "Keep EN and FR complete; French booking pages do not change the tour language."
+  ],
+  "reviewPlan": {
+    "indexing": "Check after 1–2 weeks; indexing is not guaranteed.",
+    "searchPerformance": "First review after 4–8 weeks if data exists, otherwise extend observation. Compare page-level queries, impressions, clicks and CTR by language/country.",
+    "businessOutcome": "Review tour-page interest and enquiries only when corresponding tracking exists; page_view and scroll alone are not verified enquiries."
+  }
+}

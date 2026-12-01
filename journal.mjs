@@ -1,3 +1,5 @@
+import { champagneTransportArticle } from './articles/champagne-transport.mjs';
+
 // Add articles here. Keep the slug stable and supply both language versions.
 // Drafts are excluded from navigation, generated pages and the sitemap.
 export const journal = {
@@ -23,7 +25,7 @@ export const journal = {
   },
 };
 
-export const articles = [{
+export const articles = [champagneTransportArticle, {
   slug: 'day-trips-from-paris-guide', status: 'published',
   published: '2026-12-01', updated: '2026-12-01', cover: 'normandy.jpg',
   related: ['champagne', 'rouen-etretat', 'loire'],
@@ -33,7 +35,7 @@ export const articles = [{
     coverAlt: 'Chalk cliffs and the sea at Étretat in Normandy',
     intro: 'A day outside Paris can mean vineyards, a historic town, the coast or a château. The right choice depends on what you want to experience and how much of the day you want to spend travelling. Start with one priority, then build the itinerary around it.',
     sections: [
-      { id: 'destination', title: 'Choose the experience before the destination', html: `<p>For a day centred on wine, consider <a href="champagne.html">Champagne</a>. Tell us whether you are most interested in tasting, visiting cellars or seeing the vineyards. The confirmed programme should identify the visits and tastings included; do not assume every stop offers the same experience.</p>
+      { id: 'destination', title: 'Choose the experience before the destination', html: `<p>For a day centred on wine, consider <a href="champagne.html">Champagne</a>. Tell us whether you are most interested in tasting, visiting cellars or seeing the vineyards. The confirmed programme should identify the visits and tastings included; do not assume every stop offers the same experience. For the transport decision, see our <a href="champagne-from-paris-train-or-private-tour.html">comparison of the train and a private Champagne tour from Paris</a>.</p>
         <p>For Normandy, decide how you want to divide your time between town and coast. <a href="rouen-etretat.html">Rouen and Étretat</a> combines a historic centre with coastal scenery. <a href="etretat-deauville-trouville.html">Étretat, Deauville and Trouville</a> puts the seaside at the heart of the day. If walking is important to you, discuss the route and conditions before confirming the trip.</p>
         <p>If architecture and gardens are your priority, explore the <a href="loire.html">Loire Valley itinerary</a>. The region includes châteaux such as Chambord, Chenonceau and Amboise, but a day trip needs a defined selection. Check which interiors and gardens are included rather than treating every château as a guaranteed visit.</p>
         <p>For a different setting, compare the <a href="mont-saint-michel-calvados.html">Mont-Saint-Michel trip</a> with <a href="bruges.html">Bruges</a>. Read the individual programme carefully: the stops, time available and walking requirements matter more than the destination name alone.</p>` },
@@ -53,7 +55,7 @@ export const articles = [{
     coverAlt: 'Les falaises de craie et la mer à Étretat, en Normandie',
     intro: 'Une journée hors de Paris peut vous mener vers les vignobles, une ville historique, le littoral ou un château. Le bon choix dépend de vos envies et du temps que vous souhaitez consacrer aux trajets. Commencez par une priorité, puis construisez le programme autour de celle-ci.',
     sections: [
-      { id: 'destination', title: 'Choisir une expérience avant une destination', html: `<p>Pour une journée autour du vin, découvrez la <a href="champagne.html">Champagne</a>. Précisez si vous privilégiez les dégustations, les visites de caves ou les paysages de vignobles. Le programme confirmé doit indiquer les visites et dégustations incluses : toutes les étapes ne proposent pas la même expérience.</p>
+      { id: 'destination', title: 'Choisir une expérience avant une destination', html: `<p>Pour une journée autour du vin, découvrez la <a href="champagne.html">Champagne</a>. Précisez si vous privilégiez les dégustations, les visites de caves ou les paysages de vignobles. Le programme confirmé doit indiquer les visites et dégustations incluses : toutes les étapes ne proposent pas la même expérience. Pour choisir votre transport, consultez notre <a href="champagne-from-paris-train-or-private-tour.html">comparaison entre le train et une excursion privée en Champagne depuis Paris</a>.</p>
         <p>En Normandie, réfléchissez au temps que vous souhaitez passer en ville et en bord de mer. <a href="rouen-etretat.html">Rouen et Étretat</a> associe un centre historique aux paysages du littoral. <a href="etretat-deauville-trouville.html">Étretat, Deauville et Trouville</a> place la côte au cœur de la journée. Si vous souhaitez marcher, échangez sur le parcours et ses conditions avant de confirmer.</p>
         <p>Si vous préférez l’architecture et les jardins, consultez le <a href="loire.html">programme dans la vallée de la Loire</a>. La région compte notamment Chambord, Chenonceau et Amboise, mais une excursion à la journée demande de faire des choix. Vérifiez les intérieurs et jardins inclus sans considérer chaque château comme une visite garantie.</p>
         <p>Pour un autre cadre, comparez le <a href="mont-saint-michel-calvados.html">Mont-Saint-Michel</a> et <a href="bruges.html">Bruges</a>. Lisez le programme de chaque excursion : les étapes, le temps sur place et la marche prévue comptent davantage que le seul nom de la destination.</p>` },

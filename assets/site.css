@@ -316,6 +316,13 @@ h3 { font-size: 1.2rem; letter-spacing: -.015em; }
 .article-body h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
 .article-body a { color: var(--red); text-underline-offset: .2em; }
 .article-body li + li { margin-top: .5rem; }
+.article-table-scroll { max-width: 100%; overflow-x: auto; margin-block: 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
+.article-comparison { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: .94rem; line-height: 1.55; }
+.article-comparison caption { padding: 1rem; text-align: left; font-weight: 650; color: var(--ink); }
+.article-comparison :is(th,td) { text-align: left; vertical-align: top; padding: .85rem; border-top: 1px solid var(--line); }
+.article-comparison thead { background: var(--soft); }
+.article-comparison th { font-weight: 650; }
+.article-comparison th:first-child { width: 22%; }
 .article-sources { border-top: 1px solid var(--line); padding-top: 1.5rem; font-size: .92rem; }
 .article-sources h2 { font-size: 1.3rem; }
 .article-related { margin-block: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
