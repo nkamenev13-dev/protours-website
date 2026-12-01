@@ -1,16 +1,44 @@
 # ProTours
 
-English-language landing page for ProTours day trips from Paris.
+Bilingual static travel website (EN/FR), deployed to Railway from GitHub main.
 
 ## Local preview
 
-Run a static web server in the project directory and open the generated local URL.
+Requires Node.js 24+. Run `node build.mjs`, then `node server.mjs` (default port 8080).
+The generated site is in `dist/`.
 
 ## Deployment
 
 The production site is intended to deploy automatically to Railway from the Git repository.
 
-Configure these private Railway variables before using the booking form:
+Enquiries use email. Optional `PROTOURS_SHEET_EN` and `PROTOURS_SHEET_FR` variables accept
+Google Sheets CSV URLs; otherwise the build uses `tour-catalogue.csv`.
 
-- `TELEGRAM_BOT_TOKEN` — token issued by BotFather
-- `TELEGRAM_CHAT_ID` — personal, group or channel chat ID that receives leads
+## Technical SEO
+
+Canonical origin: `https://www.protours.fr`. The Node server permanently redirects the apex
+domain, legacy Russian URLs, homepage aliases and extensionless page aliases, preserving query
+parameters. Railway terminates TLS and supplies `X-Forwarded-Proto`. Localhost is exempt from
+production host/HTTPS redirects. `/health` remains available for Railway.
+Sitemap, robots, canonical links and reciprocal EN/FR hreflang are generated together.
+
+After building, run `node check-seo.mjs`. It starts a temporary local server and checks all sitemap
+pages, redirects, canonical/hreflang, indexing directives, image variants and cache headers.
+Set `SEO_ORIGIN=https://www.protours.fr` to verify the deployed version.
+
+## Photos
+
+Original JPEG files remain in `assets/`. Responsive WebP variants (480, 800 and up to 1280 pixels)
+and `assets/image-manifest.json` are committed so production builds have no image-processing dependency.
+After adding or replacing a photo, install `sharp` locally (`npm install --no-save sharp`), run
+`node optimize-images.mjs`, rebuild and commit variants and manifest with the source photo.
+Generated filenames include a content hash and are cached for a year. HTML/CSS/JS use
+revalidation and gzip. Photos have intrinsic dimensions and responsive `srcset`/`sizes`;
+the first hero/tour photo is eager with high priority and subsequent photos are lazy-loaded.
+New remote sheet photos still work, but should be downloaded to the local gallery and processed
+to receive these optimizations.
+
+## Analytics
+
+GA4 stream `G-7ME1SE0XS1` loads only after optional analytics consent. The browser remembers the
+choice for 180 days; the footer provides privacy preferences. Advertising consent stays denied.

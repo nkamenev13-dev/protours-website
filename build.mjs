@@ -1,4 +1,4 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { copy, email, registry, tourDetails } from './content.mjs';
 import { importTours, titleLimit, summaryLimit } from './tour-sheet.mjs';
 import { privacy } from './privacy.mjs';
@@ -12,6 +12,7 @@ const canonicalUrl = (lang, page) => new URL(
   siteOrigin,
 ).href;
 const sitemapUrls = [];
+const imageManifest = JSON.parse(await readFile(new URL('./assets/image-manifest.json', import.meta.url), 'utf8'));
 const navigation = ['index', 'destinations', 'about'];
 const slugs = [
   'champagne', 'rouen-etretat', 'etretat-deauville-trouville', 'mont-saint-michel-calvados',
@@ -38,7 +39,15 @@ const extraPhotos = {
 };
 const arrow = '<span aria-hidden="true">↗</span>';
 const brand = '<span class="brand-mark" aria-hidden="true">P<span>T</span></span><span>Pro<span class="brand-accent">Tours</span></span>';
-const image = (src, alt, lazy = false, width = 1536, height = 1024) => `<img src="../assets/${src}.jpg" alt="${alt}" width="${width}" height="${height}"${lazy ? ' loading="lazy"' : ''}>`;
+function responsiveImage(src, alt, lazy = false, sizes = '(max-width: 760px) calc(100vw - 32px), 60vw', priority = false) {
+  const key = src.replace('../assets/', '');
+  const optimized = imageManifest[key];
+  const loading = lazy ? ' loading="lazy"' : '';
+  if (!optimized) return `<img src="${src}" alt="${alt}"${loading} decoding="async">`;
+  const variants = optimized.variants;
+  return `<img src="../assets/${variants.at(-1).src}" srcset="${variants.map(v => `../assets/${v.src} ${v.width}w`).join(', ')}" sizes="${sizes}" alt="${alt}" width="${optimized.width}" height="${optimized.height}"${loading}${priority ? ' fetchpriority="high"' : ''} decoding="async">`;
+}
+const image = (src, alt, lazy = false, width, height, priority = false) => responsiveImage(`../assets/${src}.jpg`, alt, lazy, '(max-width: 630px) calc(100vw - 32px), (max-width: 1050px) 50vw, 600px', priority);
 const tourImage = (slug, alt = '', lazy = false) => {
   const [asset, size] = tourImages[slug] ?? [slug];
   return image(asset, alt, lazy, size, size);
@@ -75,13 +84,13 @@ function layout(lang, page, title, description, main) {
 <body>
   <a class="skip" href="#main">${t.skip}</a>
   <header class="site-header"><div class="header wrap">
-    <a class="brand" href="index.html">${brand}</a>
+    <a class="brand" href="${lang === 'en' ? '/' : 'index.html'}">${brand}</a>
     <nav class="nav" aria-label="${t.navLabel}">${links}</nav>
     <div class="header-actions"><a class="lang" data-language href="../${other}/${page}.html" lang="${other}" hreflang="${other}" aria-label="${other === 'en' ? 'English' : 'Français'}">${other.toUpperCase()}</a>${button(quote(), t.nav[3])}</div>
   </div></header>
   <main id="main">${main}</main>
   <footer class="footer"><div class="wrap footer-row">
-    <div><a class="brand" href="index.html">${brand}</a><p>${t.footer} · ${t.tourLanguage}</p></div>
+    <div><a class="brand" href="${lang === 'en' ? '/' : 'index.html'}">${brand}</a><p>${t.footer} · ${t.tourLanguage}</p></div>
     <div><a href="about.html">${t.nav[2]}</a><a href="privacy.html">${privacy[lang].title}</a><a href="offer.html">${offer[lang].title}</a><a href="mailto:${email}">${email}</a><button type="button" class="cookie-settings" data-cookie-settings hidden>${lang === 'fr' ? 'Préférences de confidentialité' : 'Privacy preferences'}</button></div>
   </div></footer>
   <section class="consent-banner" data-consent hidden aria-label="${lang === 'fr' ? 'Préférences de confidentialité' : 'Privacy preferences'}">
@@ -89,7 +98,8 @@ function layout(lang, page, title, description, main) {
     <div><button type="button" class="button secondary" data-consent-choice="denied">${lang === 'fr' ? 'Refuser' : 'Reject'}</button><button type="button" class="button secondary" data-consent-choice="granted">${lang === 'fr' ? 'Accepter les statistiques' : 'Accept analytics'}</button></div>
   </section>
 </body>
-</html>`;
+</html>`.replaceAll('href="../en/index.html"', 'href="/"')
+    .replaceAll('href="index.html"', lang === 'en' ? 'href="/"' : 'href="index.html"');
 }
 
 function homeSlider(t) {
@@ -102,7 +112,7 @@ function homeSlider(t) {
         return `<div class="hero-slide hero-slide-${asset}" data-slide${i ? ' hidden' : ''}>
           <div class="hero-slide-copy"><h1>${title}</h1><p class="lede">${description}</p>
             <p class="hero-slide-note">${note}</p>${button(`${route}.html`, action)}</div>
-          <figure class="hero-slide-photo">${image(asset, alt, i > 0, width, width)}</figure>
+          <figure class="hero-slide-photo">${image(asset, alt, i > 0, width, width, i === 0)}</figure>
         </div>`;
       }).join('')}
     </div>
@@ -169,7 +179,8 @@ function destinationCard(t, lang, i, heading = 'h2') {
 function gallery(t, lang, slug, title, compact = false) {
   const photos = importedTours[lang]?.[slug]?.photos;
   const pictures = photos?.length
-    ? photos.map(src => `<img src="${src}" alt="${compact ? '' : title}" loading="lazy">`)
+    ? photos.map((src, i) => responsiveImage(src, compact ? '' : title, compact || i > 0,
+      compact ? '(max-width: 480px) calc(100vw - 32px), (max-width: 760px) 50vw, 400px' : '(max-width: 760px) calc(100vw - 32px), 65vw', !compact && i === 0))
     : [tourImage(slug, compact ? '' : title, compact), ...(extraPhotos[slug] ?? []).map(src => image(src, compact ? '' : title, true))];
   return `<div class="photo-gallery ${compact ? 'card-art' : 'trip-gallery'}" data-gallery>
     <div class="photo-track" data-photo-track${pictures.length > 1 ? ` tabindex="0" aria-label="${t.galleryLabel}"` : ''}>${pictures.join('')}</div>

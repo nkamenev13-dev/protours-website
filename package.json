@@ -5,7 +5,9 @@
   "description": "ProTours bilingual website",
   "scripts": {
     "start": "node server.mjs",
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "check:seo": "node check-seo.mjs",
+    "images": "node optimize-images.mjs"
   },
   "engines": {
     "node": ">=24"
