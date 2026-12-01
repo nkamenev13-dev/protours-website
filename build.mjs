@@ -85,7 +85,7 @@ function layout(lang, page, title, description, main) {
     <div><a href="about.html">${t.nav[2]}</a><a href="privacy.html">${privacy[lang].title}</a><a href="offer.html">${offer[lang].title}</a><a href="mailto:${email}">${email}</a><button type="button" class="cookie-settings" data-cookie-settings hidden>${lang === 'fr' ? 'Préférences de confidentialité' : 'Privacy preferences'}</button></div>
   </div></footer>
   <section class="consent-banner" data-consent hidden aria-label="${lang === 'fr' ? 'Préférences de confidentialité' : 'Privacy preferences'}">
-    <p>${lang === 'fr' ? 'Avec votre accord, nous utilisons Google Analytics via Google Tag Manager pour mesurer les visites et améliorer le site.' : 'With your permission, we use Google Analytics through Google Tag Manager to measure visits and improve the website.'} <a href="privacy.html">${privacy[lang].title}</a></p>
+    <p>${lang === 'fr' ? 'Avec votre accord, nous utilisons Google Analytics pour mesurer les visites et améliorer le site.' : 'With your permission, we use Google Analytics to measure visits and improve the website.'} <a href="privacy.html">${privacy[lang].title}</a></p>
     <div><button type="button" class="button secondary" data-consent-choice="denied">${lang === 'fr' ? 'Refuser' : 'Reject'}</button><button type="button" class="button secondary" data-consent-choice="granted">${lang === 'fr' ? 'Accepter les statistiques' : 'Accept analytics'}</button></div>
   </section>
 </body>

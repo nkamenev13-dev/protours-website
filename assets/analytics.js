@@ -1,4 +1,4 @@
-const containerId = 'GTM-535LLKRV';
+const measurementId = 'G-7ME1SE0XS1';
 const storageKey = 'protours-analytics-consent';
 const maxAge = 180 * 24 * 60 * 60 * 1000;
 const banner = document.querySelector('[data-consent]');
@@ -23,13 +23,14 @@ function savedChoice() {
 }
 
 function loadAnalytics() {
-  if (document.getElementById('protours-gtm')) return;
+  if (document.getElementById('protours-ga4')) return;
   window.gtag('consent', 'update', { analytics_storage: 'granted' });
-  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  window.gtag('js', new Date());
+  window.gtag('config', measurementId);
   const script = document.createElement('script');
-  script.id = 'protours-gtm';
+  script.id = 'protours-ga4';
   script.async = true;
-  script.src = 'https://www.googletagmanager.com/gtm.js?id=' + containerId;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
   document.head.append(script);
 }
 
@@ -67,7 +68,7 @@ for (const button of banner.querySelectorAll('[data-consent-choice]')) {
     } else {
       window.gtag('consent', 'update', { analytics_storage: 'denied' });
       removeAnalyticsCookies();
-      if (document.getElementById('protours-gtm')) {
+      if (document.getElementById('protours-ga4')) {
         // A fresh document removes any scripts already loaded by the container.
         // A fragment flag preserves rejection even if local storage is blocked.
         if (!persisted) {
