@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 
 export const titleLimit = 60;
+export const cardTitleLimit = 40;
 export const summaryLimit = 120;
 
 const columns = [
@@ -66,11 +67,14 @@ async function parseSheet(csv, lang) {
   const typeIndex = header.findIndex(value => value === 'Тип тура' || value === 'Tour Type');
   const tiersIndex = header.indexOf('Pricing Tiers');
   const additionalIndex = header.indexOf('Additional Information');
+  const cardTitleIndex = header.findIndex(value => value === 'Card Title' || value === 'Название в карточке');
   const result = new Map();
   for (const row of rows) {
     const [id, title, price, minimum, duration, summary, description, itinerary, included, excluded, photoLinks] =
       indexes.map(index => row[index] ?? '');
     const number = Number(id);
+    const cardTitle = row[cardTitleIndex] ?? '';
+    if ([...cardTitle].length > cardTitleLimit) throw new Error(`Tour ${id} (${lang}): Card Title must be at most ${cardTitleLimit} characters including spaces`);
     if (!/^[1-9]\d{0,7}$/.test(id) || result.has(number)) throw new Error(`Invalid or duplicate tour number ${id} (${lang})`);
     if (!title || [...title].length > titleLimit || !summary || [...summary].length > summaryLimit) {
       throw new Error(`Tour ${id} (${lang}) requires a title of up to ${titleLimit} and a summary of up to ${summaryLimit} characters`);
@@ -108,7 +112,7 @@ async function parseSheet(csv, lang) {
       return [escapeHtml(photo.href)];
     }));
     result.set(number, {
-      title: escapeHtml(title), summary: escapeHtml(summary), description: escapeHtml(description),
+      title: escapeHtml(title), cardTitle: escapeHtml(cardTitle), summary: escapeHtml(summary), description: escapeHtml(description),
       itinerary: escapeHtml(itinerary), included: escapeHtml(included), excluded: escapeHtml(excluded),
       additional: escapeHtml(row[additionalIndex] ?? ''), lang, photos,
       facts: { from: Math.min(from, ...Object.values(tiers)), hours, minimum: Number(minimum), tiers, basis: 'person', ...(format ? { format } : {}) },

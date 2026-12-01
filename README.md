@@ -14,6 +14,11 @@ The production site is intended to deploy automatically to Railway from the Git 
 Enquiries use email. Optional `PROTOURS_SHEET_EN` and `PROTOURS_SHEET_FR` variables accept
 Google Sheets CSV URLs; otherwise the build uses `tour-catalogue.csv`.
 
+Catalogue card titles are limited to 40 characters including spaces; short descriptions to 120.
+The optional Sheets column `Card Title` (or `Название в карточке`) overrides the curated short
+title in the matching language. `Tour Name` stays the full title on the tour page (up to 60 characters).
+Card text wraps without ellipses; overlong custom card titles fail the build instead of being silently cut.
+
 ## Technical SEO
 
 Canonical origin: `https://www.protours.fr`. The Node server permanently redirects the apex

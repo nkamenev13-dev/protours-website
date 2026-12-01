@@ -1,6 +1,6 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { copy, email, registry, tourDetails } from './content.mjs';
-import { importTours, titleLimit, summaryLimit } from './tour-sheet.mjs';
+import { importTours, cardTitleLimit } from './tour-sheet.mjs';
 import { privacy } from './privacy.mjs';
 import { offer } from './offer.mjs';
 import { articles, journal } from './journal.mjs';
@@ -66,7 +66,22 @@ const tourImage = (slug, alt = '', lazy = false) => {
   const [asset, size] = tourImages[slug] ?? [slug];
   return image(asset, alt, lazy, size, size);
 };
-const shortText = (value, limit) => [...value].length <= limit ? value : `${[...value].slice(0, limit - 1).join('').trimEnd()}…`;
+const cardTitles = {
+  en: {
+    champagne: 'Champagne: Cellars, Villages & Reims',
+    'rouen-etretat': 'Rouen & Étretat from Paris',
+    'etretat-deauville-trouville': 'Étretat, Deauville & Trouville',
+    'mont-saint-michel-calvados': 'Mont-Saint-Michel from Paris',
+    loire: 'Loire Valley: Three Châteaux', bruges: 'Private Bruges Day Trip',
+  },
+  fr: {
+    champagne: 'Champagne : caves, villages et Reims',
+    'rouen-etretat': 'Rouen et Étretat depuis Paris',
+    'etretat-deauville-trouville': 'Étretat, Deauville et Trouville',
+    'mont-saint-michel-calvados': 'Le Mont-Saint-Michel depuis Paris',
+    loire: 'Vallée de la Loire : trois châteaux', bruges: 'Excursion privée à Bruges',
+  },
+};
 const paragraphs = (value) => value.split(/\r?\n/).filter(line => line.trim()).map(line => `<p>${line}</p>`).join('');
 const quote = (slug = '') => `quote.html${slug ? `?trip=${slug}` : ''}`;
 const button = (url, label, secondary = false) => `<a class="button ${secondary ? 'secondary' : ''}" href="${url}">${label} ${arrow}</a>`;
@@ -186,9 +201,11 @@ function destinationCard(t, lang, i, heading = 'h2') {
   const [title, desc] = t.cards[i];
   const slug = slugs[i];
   const imported = importedTours[lang]?.[slug];
+  const cardTitle = (imported?.lang === lang && imported.cardTitle) || cardTitles[lang]?.[slug] || title;
+  if ([...cardTitle.replace(/&[^;]+;/g, 'x')].length > cardTitleLimit) throw new Error(`Add a Card Title of up to ${cardTitleLimit} characters for ${slug} (${lang})`);
   return `<article class="card">
     ${gallery(t, lang, slug, title, true)}
-    <div class="card-copy"><${heading}>${imported ? title : shortText(title, titleLimit)}</${heading}>${tourFacts(t, lang, slug)}<p class="card-summary">${imported ? desc : shortText(desc, summaryLimit)}</p>
+    <div class="card-copy"><${heading}>${cardTitle}</${heading}>${tourFacts(t, lang, slug)}<p class="card-summary">${desc}</p>
       <a class="button secondary card-link" href="${slug}.html" aria-label="${t.cardAction} — ${title}">${t.cardAction} ${arrow}</a></div>
   </article>`;
 }
