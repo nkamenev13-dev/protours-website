@@ -50,6 +50,24 @@ try {
         assert(/width="\d+"/.test(image) && /height="\d+"/.test(image), 'Missing image dimensions');
         assert(image.includes('srcset='), 'Missing responsive variants');
       }
+      for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
+        const entities = JSON.parse(json);
+        for (const entity of Array.isArray(entities) ? entities : [entities]) {
+          if (entity['@type'] === 'Article') {
+            assert.equal(entity.mainEntityOfPage, url);
+            assert.equal(entity.inLanguage, html.match(/<html lang="([^"]+)"/)?.[1]);
+            assert(html.includes(`<h1>${entity.headline}</h1>`));
+            assert(entity.datePublished <= entity.dateModified);
+            assert.equal((await fetch(entity.image.replace(canonicalOrigin, base), { method: 'HEAD' })).status, 200);
+            for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes(`id="${id}"`), `Broken article anchor: ${id}`);
+          }
+          if (entity['@type'] === 'CollectionPage') for (const item of entity.mainEntity.itemListElement) assert(urls.includes(item.url));
+          if (entity['@type'] === 'BreadcrumbList') {
+            for (const item of entity.itemListElement) assert(urls.includes(item.item));
+            assert.equal(entity.itemListElement.at(-1).item, url);
+          }
+        }
+      }
       pages.set(url, { html, alternates });
     });
   }

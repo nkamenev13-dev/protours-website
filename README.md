@@ -42,3 +42,18 @@ to receive these optimizations.
 
 GA4 stream `G-7ME1SE0XS1` loads only after optional analytics consent. The browser remembers the
 choice for 180 days; the footer provides privacy preferences. Advertising consent stays denied.
+
+## Travel Journal / Carnet de voyage
+
+Edit `journal.mjs` to add or update an article. Each entry has a stable `slug`, `status`
+(`draft` or `published`), ISO `published`/`updated` dates, an optimized local `cover` filename,
+related tour slugs and complete `en`/`fr` content. Each language supplies a title, meta description,
+cover alt text, introduction, sections with unique anchor IDs and optional editorial source links.
+Section HTML is trusted repository content; do not insert untrusted external input.
+
+Published articles are generated as `/en/{slug}.html` and `/fr/{slug}.html`; the index is
+`/{language}/journal.html`. The build adds them to the sitemap, navigation and homepage and emits
+canonical, reciprocal hreflang, social previews, Article/CollectionPage and BreadcrumbList JSON-LD.
+Drafts are omitted from fresh production builds. Keep existing slugs stable when changing titles.
+Use the real publication date and change the update date only when the article is revised.
+Run the normal build and SEO checks before pushing; Railway deploys from GitHub main.

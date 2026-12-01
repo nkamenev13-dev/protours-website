@@ -1,6 +1,6 @@
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
-COPY build.mjs content.mjs privacy.mjs offer.mjs tour-sheet.mjs tour-catalogue.csv ./
+COPY build.mjs content.mjs privacy.mjs offer.mjs journal.mjs tour-sheet.mjs tour-catalogue.csv ./
 COPY assets ./assets
 RUN node build.mjs
 

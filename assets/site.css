@@ -273,3 +273,59 @@ h3 { font-size: 1.2rem; letter-spacing: -.015em; }
 .consent-banner > div { display: flex; gap: .75rem; flex-wrap: wrap; }
 .consent-banner a { color: var(--red); }
 .cookie-settings { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; cursor: pointer; }
+
+/* Editorial pages keep long-form reading separate from the tour booking layout. */
+.journal-index > .lede { max-width: 46rem; }
+.journal-list { display: grid; gap: 2rem; margin-top: 2.5rem; }
+.journal-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 1.8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--white); overflow: hidden; text-decoration: none; color: var(--ink); }
+.journal-list .journal-feature { margin-top: 0; }
+.journal-feature figure { min-height: 100%; aspect-ratio: 1.35; overflow: hidden; }
+.journal-feature img { width: 100%; height: 100%; object-fit: cover; }
+.journal-feature-copy { display: flex; flex-direction: column; align-items: start; padding: clamp(1.3rem, 3.5vw, 3rem); }
+.journal-feature-copy :is(h2,h3) { font-size: clamp(1.6rem, 3vw, 2.65rem); }
+.journal-feature-copy > p:not(.eyebrow) { color: var(--muted); }
+.journal-feature-copy .button { margin-top: auto; }
+.journal-feature:hover :is(h2,h3), .journal-feature:focus-visible :is(h2,h3) { color: var(--red); }
+.article-meta { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+.article-meta a { color: inherit; }
+.article-page { max-width: 1100px; }
+.breadcrumbs { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 2rem; font-size: .9rem; color: var(--muted); }
+.breadcrumbs a { color: inherit; }
+.article-header { max-width: 54rem; margin-bottom: 2rem; }
+.article-header h1 { font-size: clamp(2.2rem, 4.8vw, 4rem); }
+.article-cover { aspect-ratio: 2; overflow: hidden; border-radius: 12px; margin-block: 2rem 3rem; }
+.article-cover img { width: 100%; height: 100%; object-fit: cover; }
+.article-layout { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.article-toc { position: sticky; top: 1.5rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: 10px; }
+.article-toc h2 { font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 1.05rem; font-weight: 650; letter-spacing: 0; }
+.article-toc ol { margin: 0; padding-left: 1.2rem; }
+.article-toc li + li { margin-top: .75rem; }
+.article-toc a { font-size: .95rem; color: var(--muted); text-underline-offset: .2em; }
+.article-body { min-width: 0; font-size: 1.06rem; line-height: 1.8; }
+.article-body section { margin-bottom: 2.6rem; scroll-margin-top: 2rem; }
+.article-body h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.article-body a { color: var(--red); text-underline-offset: .2em; }
+.article-body li + li { margin-top: .5rem; }
+.article-sources { border-top: 1px solid var(--line); padding-top: 1.5rem; font-size: .92rem; }
+.article-sources h2 { font-size: 1.3rem; }
+.article-related { margin-block: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.article-related > p { max-width: 48rem; color: var(--muted); }
+.article-related > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.article-related li { display: flex; }
+.article-related a { display: flex; flex-direction: column; width: 100%; border: 1px solid var(--line); background: var(--white); border-radius: 10px; padding: 1.25rem; text-decoration: none; color: inherit; }
+.article-related h3 { font-size: 1.2rem; }
+.article-related p { font-size: .95rem; color: var(--muted); }
+.article-related span { margin-top: auto; color: var(--red); font-weight: 600; }
+.footer-row > div:last-child { flex-wrap: wrap; }
+@media (max-width: 1100px) {
+  .header { flex-wrap: wrap; padding-block: .75rem; }
+  .nav { order: 2; width: 100%; flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+  .journal-feature, .article-layout { grid-template-columns: minmax(0, 1fr); }
+  .journal-feature figure { min-height: 0; aspect-ratio: 1.67; }
+  .article-cover { aspect-ratio: 1.6; }
+  .article-toc { position: static; }
+  .article-related > ul { grid-template-columns: minmax(0, 1fr); }
+  .nav { gap: .6rem 1rem; }
+}

@@ -3,6 +3,7 @@ import { copy, email, registry, tourDetails } from './content.mjs';
 import { importTours, titleLimit, summaryLimit } from './tour-sheet.mjs';
 import { privacy } from './privacy.mjs';
 import { offer } from './offer.mjs';
+import { articles, journal } from './journal.mjs';
 
 const root = new URL('./dist/', import.meta.url);
 const defaultLanguage = 'en';
@@ -13,7 +14,15 @@ const canonicalUrl = (lang, page) => new URL(
 ).href;
 const sitemapUrls = [];
 const imageManifest = JSON.parse(await readFile(new URL('./assets/image-manifest.json', import.meta.url), 'utf8'));
-const navigation = ['index', 'destinations', 'about'];
+const navigation = ['index', 'destinations', 'journal', 'about'];
+const publishedArticles = articles.filter(article => article.status === 'published');
+const articleSlugs = new Set();
+for (const article of publishedArticles) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.slug) || articleSlugs.has(article.slug) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(article.published) || !/^\d{4}-\d{2}-\d{2}$/.test(article.updated) || article.updated < article.published ||
+      !article.en?.sections?.length || !article.fr?.sections?.length) throw new Error('Invalid bilingual article: ' + article.slug);
+  articleSlugs.add(article.slug);
+}
 const slugs = [
   'champagne', 'rouen-etretat', 'etretat-deauville-trouville', 'mont-saint-michel-calvados',
   'loire', 'bruges', 'transfer',
@@ -31,6 +40,9 @@ const slideAssets = [
   ['mont', 'destinations', 1254],
 ];
 const importedTours = await importTours(copy, slugs, tourDetails);
+for (const slug of articleSlugs) {
+  if ([...navigation, ...slugs, 'quote', 'privacy', 'offer'].includes(slug)) throw new Error('Article route conflicts with an existing page: ' + slug);
+}
 const extraPhotos = {
   champagne: ['cellar'],
   'rouen-etretat': ['normandy'],
@@ -66,7 +78,8 @@ const cta = (t, slug) => `<section class="banner wrap"><h2>${t.ctaTitle}</h2>${b
 function layout(lang, page, title, description, main) {
   const t = copy[lang];
   const other = lang === 'en' ? 'fr' : 'en';
-  const links = navigation.map((route, i) => `<a href="${route}.html"${page === route ? ' aria-current="page"' : ''}>${t.nav[i]}</a>`).join('');
+  const links = navigation.map(route => `<a href="${route}.html"${page === route || (route === 'journal' && articleSlugs.has(page)) ? ' aria-current="page"' : ''}>${route === 'journal' ? journal[lang].name : t.nav[['index', 'destinations', 'about'].indexOf(route)]}</a>`).join('');
+  const editorialMeta = editorialMetadata(lang, page);
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -79,6 +92,7 @@ function layout(lang, page, title, description, main) {
   <link rel="alternate" hreflang="x-default" href="${canonicalUrl(defaultLanguage, page)}">
   <meta name="theme-color" content="#f7f4ef">
   <title>${title} · ProTours</title>
+  ${editorialMeta}
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/site.js" type="module"></script>
   <script src="../assets/analytics.js" type="module"></script>
@@ -93,7 +107,7 @@ function layout(lang, page, title, description, main) {
   <main id="main">${main}</main>
   <footer class="footer"><div class="wrap footer-row">
     <div><a class="brand" href="${lang === 'en' ? '/' : 'index.html'}">${brand}</a><p>${t.footer} · ${t.tourLanguage}</p></div>
-    <div><a href="about.html">${t.nav[2]}</a><a href="privacy.html">${privacy[lang].title}</a><a href="offer.html">${offer[lang].title}</a><a href="mailto:${email}">${email}</a><button type="button" class="cookie-settings" data-cookie-settings hidden>${lang === 'fr' ? 'Préférences de confidentialité' : 'Privacy preferences'}</button></div>
+    <div><a href="about.html">${t.nav[2]}</a><a href="journal.html">${journal[lang].name}</a><a href="privacy.html">${privacy[lang].title}</a><a href="offer.html">${offer[lang].title}</a><a href="mailto:${email}">${email}</a><button type="button" class="cookie-settings" data-cookie-settings hidden>${lang === 'fr' ? 'Préférences de confidentialité' : 'Privacy preferences'}</button></div>
   </div></footer>
   <section class="consent-banner" data-consent hidden aria-label="${lang === 'fr' ? 'Préférences de confidentialité' : 'Privacy preferences'}">
     <p>${lang === 'fr' ? 'Avec votre accord, nous utilisons Google Analytics pour mesurer les visites et améliorer le site.' : 'With your permission, we use Google Analytics to measure visits and improve the website.'} <a href="privacy.html">${privacy[lang].title}</a></p>
@@ -144,6 +158,7 @@ function home(t, lang) {
     <ul class="card-grid benefits-grid">${t.benefits.map(([title, description]) =>
       `<li class="benefit"><h3>${title}</h3><p>${description}</p></li>`).join('')}</ul>
   </section>
+  ${journalTeaser(lang)}
   ${steps(t.processTitle, t.process)}
   <section class="section wrap faq"><h2>${t.faqTitle}</h2>${t.faq.map(([question, answer]) =>
     `<details><summary>${question}</summary><p>${answer}</p></details>`).join('')}
@@ -303,6 +318,100 @@ function quoteForm(t, tour) {
     </form>`;
 }
 
+const escapeAttribute = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const articleDate = (date, lang) => new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', {
+  dateStyle: 'long', timeZone: 'UTC',
+}).format(new Date(date + 'T12:00:00Z'));
+const readingTime = (article, lang) => Math.max(1, Math.ceil([article[lang].intro, ...article[lang].sections.map(s => s.html)]
+  .join(' ').replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200));
+
+function editorialMetadata(lang, page) {
+  const article = publishedArticles.find(item => item.slug === page);
+  if (!article && page !== 'journal') return '';
+  const data = article?.[lang] ?? journal[lang];
+  const cover = imageManifest[article?.cover ?? 'normandy.jpg'].variants.at(-1).src;
+  const imageUrl = `${siteOrigin}/assets/${cover}`;
+  const url = canonicalUrl(lang, page);
+  const breadcrumbs = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: copy[lang].nav[0], item: canonicalUrl(lang, 'index') },
+      { '@type': 'ListItem', position: 2, name: journal[lang].name, item: canonicalUrl(lang, 'journal') },
+      ...(article ? [{ '@type': 'ListItem', position: 3, name: data.title, item: url }] : []),
+    ],
+  };
+  const structured = article ? {
+    '@context': 'https://schema.org', '@type': 'Article', headline: data.title, description: data.description,
+    mainEntityOfPage: url, image: imageUrl, inLanguage: lang,
+    datePublished: article.published, dateModified: article.updated,
+    author: { '@type': 'Organization', name: 'ProTours', url: canonicalUrl(lang, 'about') },
+    publisher: { '@type': 'Organization', name: 'ProTours', url: siteOrigin },
+  } : {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: journal[lang].name,
+    description: data.description, url, inLanguage: lang,
+    mainEntity: { '@type': 'ItemList', itemListElement: publishedArticles.map((item, index) => ({
+      '@type': 'ListItem', position: index + 1, name: item[lang].title, url: canonicalUrl(lang, item.slug),
+    })) },
+  };
+  return `<meta property="og:type" content="${article ? 'article' : 'website'}">
+  <meta property="og:title" content="${escapeAttribute(data.title)}">
+  <meta property="og:description" content="${escapeAttribute(data.description)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${imageUrl}">
+  <meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_GB'}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">${JSON.stringify([structured, breadcrumbs]).replaceAll('<', '\\u003c')}</script>`;
+}
+
+function journalCard(article, lang, heading = 'h2') {
+  const data = article[lang];
+  const j = journal[lang];
+  return `<a class="journal-feature" href="${article.slug}.html">
+    <figure>${responsiveImage(`../assets/${article.cover}`, data.coverAlt, true, '(max-width: 760px) calc(100vw - 32px), 650px', false, true)}</figure>
+    <div class="journal-feature-copy">${kicker(j.category)}<${heading}>${data.title}</${heading}>
+      <p>${data.description}</p><p class="article-meta"><time datetime="${article.published}">${articleDate(article.published, lang)}</time><span>${readingTime(article, lang)} ${j.minutes}</span></p>
+      <span class="button secondary">${j.read}</span>
+    </div></a>`;
+}
+
+function journalPage(lang) {
+  const j = journal[lang];
+  return `<section class="section wrap journal-index">${section(j.name, j.title, j.intro)}
+    <div class="journal-list">${publishedArticles.map(article => journalCard(article, lang)).join('')}</div>
+  </section>${cta(copy[lang])}`;
+}
+
+function journalTeaser(lang) {
+  if (!publishedArticles.length) return '';
+  const j = journal[lang];
+  return `<section class="section wrap"><div class="section-heading"><div>${kicker(j.name)}<h2>${j.homeTitle}</h2><p>${j.homeIntro}</p></div>
+    ${button('journal.html', j.all, true)}</div>${journalCard(publishedArticles[0], lang, 'h3')}</section>`;
+}
+
+function articlePage(article, lang) {
+  const j = journal[lang];
+  const data = article[lang];
+  const t = copy[lang];
+  const related = article.related.map(slug => {
+    const [title, summary] = t.cards[slugs.indexOf(slug)] ?? [];
+    if (!title) throw new Error(`Unknown related tour: ${slug}`);
+    return `<li><a href="${slug}.html"><h3>${title}</h3><p>${summary}</p><span>${t.cardAction}</span></a></li>`;
+  }).join('');
+  return `<article class="section wrap article-page">
+    <nav class="breadcrumbs" aria-label="${lang === 'fr' ? 'Fil d’Ariane' : 'Breadcrumb'}"><a href="index.html">${t.nav[0]}</a><span aria-hidden="true">/</span><a href="journal.html">${j.name}</a></nav>
+    <header class="article-header">${kicker(j.category)}<h1>${data.title}</h1><p class="lede">${data.intro}</p>
+      <div class="article-meta"><a href="about.html">${j.author}</a><span>${j.published} <time datetime="${article.published}">${articleDate(article.published, lang)}</time></span>
+      ${article.updated !== article.published ? `<span>${j.updated} <time datetime="${article.updated}">${articleDate(article.updated, lang)}</time></span>` : ''}<span>${readingTime(article, lang)} ${j.minutes}</span></div>
+    </header>
+    <figure class="article-cover">${responsiveImage(`../assets/${article.cover}`, data.coverAlt, false, '(max-width: 1100px) calc(100vw - 32px), 1100px', true)}</figure>
+    <div class="article-layout"><aside class="article-toc"><nav aria-label="${j.contents}"><h2>${j.contents}</h2><ol>${data.sections.map(s => `<li><a href="#${s.id}">${s.title}</a></li>`).join('')}</ol></nav></aside>
+      <div class="article-body">${data.sections.map(s => `<section id="${s.id}"><h2>${s.title}</h2>${s.html}</section>`).join('')}
+      ${data.sources?.length ? `<section class="article-sources"><h2>${j.sources}</h2><ul>${data.sources.map(([label, url]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul></section>` : ''}</div></div>
+    <section class="article-related"><h2>${j.related}</h2><p>${j.relatedIntro}</p><ul>${related}</ul></section>
+    <a class="back-link" href="journal.html">${j.all}</a>
+  </article>${cta(t)}`;
+}
+
 function legalPage({ title, updated, intro, sections }) {
   return `<section class="section wrap tour-page">
     <h1>${title}</h1><p>${updated}</p><p class="lede">${intro}</p>
@@ -317,6 +426,8 @@ for (const [lang, t] of Object.entries(copy)) {
   const pages = [
     ['index', t.slider.slides[0][0], t.intro, home(t, lang)],
     ['destinations', t.nav[1], t.catalogIntro, destinations(t, lang)],
+    ['journal', journal[lang].title, journal[lang].description, journalPage(lang)],
+    ...publishedArticles.map(article => [article.slug, article[lang].title, article[lang].description, articlePage(article, lang)]),
     ['about', t.nav[2], t.aboutIntro, about(t)],
     ['quote', t.nav[3], t.quoteIntro, quotePage(t)],
     ['privacy', privacy[lang].title, privacy[lang].description, legalPage(privacy[lang])],
