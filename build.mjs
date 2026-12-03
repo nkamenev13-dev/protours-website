@@ -16,11 +16,16 @@ const sitemapUrls = [];
 const imageManifest = JSON.parse(await readFile(new URL('./assets/image-manifest.json', import.meta.url), 'utf8'));
 const navigation = ['index', 'destinations', 'journal', 'about'];
 const publishedArticles = articles.filter(article => article.status === 'published');
+const articlesFor = lang => publishedArticles.filter(article => article[lang]);
+const pageLanguages = page => {
+  const article = publishedArticles.find(item => item.slug === page);
+  return Object.keys(copy).filter(lang => !article || article[lang]);
+};
 const articleSlugs = new Set();
 for (const article of publishedArticles) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.slug) || articleSlugs.has(article.slug) ||
       !/^\d{4}-\d{2}-\d{2}$/.test(article.published) || !/^\d{4}-\d{2}-\d{2}$/.test(article.updated) || article.updated < article.published ||
-      !article.en?.sections?.length || !article.fr?.sections?.length) throw new Error('Invalid bilingual article: ' + article.slug);
+      !article.en?.sections?.length || Object.keys(copy).some(lang => article[lang] && !article[lang].sections?.length)) throw new Error('Invalid article: ' + article.slug);
   articleSlugs.add(article.slug);
 }
 const slugs = [
@@ -103,7 +108,7 @@ function layout(lang, page, title, description, main) {
   <meta name="description" content="${description}">
   ${lang === defaultLanguage && page === 'index' ? '<meta name="google-site-verification" content="6td7h4nDP4jXG967yhCtc4eShquc1vh2AevQ4cG_kHg">' : ''}
   <link rel="canonical" href="${canonicalUrl(lang, page)}">
-  ${Object.keys(copy).map(language => `<link rel="alternate" hreflang="${language}" href="${canonicalUrl(language, page)}">`).join('\n  ')}
+  ${pageLanguages(page).map(language => `<link rel="alternate" hreflang="${language}" href="${canonicalUrl(language, page)}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${canonicalUrl(defaultLanguage, page)}">
   <meta name="theme-color" content="#f7f4ef">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -121,7 +126,7 @@ function layout(lang, page, title, description, main) {
   <header class="site-header"><div class="header wrap">
     <a class="brand" href="${lang === 'en' ? '/' : 'index.html'}">${brand}</a>
     <nav class="nav" aria-label="${t.navLabel}">${links}</nav>
-    <div class="header-actions"><a class="lang" data-language href="../${other}/${page}.html" lang="${other}" hreflang="${other}" aria-label="${other === 'en' ? 'English' : 'Français'}">${other.toUpperCase()}</a>${button(quote(), t.nav[3])}</div>
+    <div class="header-actions"><a class="lang" data-language href="../${other}/${pageLanguages(page).includes(other) ? page : 'journal'}.html" lang="${other}" hreflang="${other}" aria-label="${other === 'en' ? 'English' : 'Français'}${pageLanguages(page).includes(other) ? '' : ' — ' + journal[other].name}">${other.toUpperCase()}</a>${button(quote(), t.nav[3])}</div>
   </div></header>
   <main id="main">${main}</main>
   <footer class="footer"><div class="wrap footer-row">
@@ -370,7 +375,7 @@ function editorialMetadata(lang, page) {
   } : {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: journal[lang].name,
     description: data.description, url, inLanguage: lang,
-    mainEntity: { '@type': 'ItemList', itemListElement: publishedArticles.map((item, index) => ({
+    mainEntity: { '@type': 'ItemList', itemListElement: articlesFor(lang).map((item, index) => ({
       '@type': 'ListItem', position: index + 1, name: item[lang].title, url: canonicalUrl(lang, item.slug),
     })) },
   };
@@ -398,15 +403,15 @@ function journalCard(article, lang, heading = 'h2') {
 function journalPage(lang) {
   const j = journal[lang];
   return `<section class="section wrap journal-index">${section(j.name, j.title, j.intro)}
-    <div class="journal-list">${publishedArticles.map(article => journalCard(article, lang)).join('')}</div>
+    <div class="journal-list">${articlesFor(lang).map(article => journalCard(article, lang)).join('')}</div>
   </section>${cta(copy[lang])}`;
 }
 
 function journalTeaser(lang) {
-  if (!publishedArticles.length) return '';
+  if (!articlesFor(lang).length) return '';
   const j = journal[lang];
   return `<section class="section wrap"><div class="section-heading"><div>${kicker(j.name)}<h2>${j.homeTitle}</h2><p>${j.homeIntro}</p></div>
-    ${button('journal.html', j.all, true)}</div>${journalCard(publishedArticles[0], lang, 'h3')}</section>`;
+    ${button('journal.html', j.all, true)}</div>${journalCard(articlesFor(lang)[0], lang, 'h3')}</section>`;
 }
 
 function articlePage(article, lang) {
@@ -448,7 +453,7 @@ for (const [lang, t] of Object.entries(copy)) {
     ['index', t.slider.slides[0][0], t.intro, home(t, lang)],
     ['destinations', t.nav[1], t.catalogIntro, destinations(t, lang)],
     ['journal', journal[lang].title, journal[lang].description, journalPage(lang)],
-    ...publishedArticles.map(article => [article.slug, article[lang].title, article[lang].description, articlePage(article, lang)]),
+    ...articlesFor(lang).map(article => [article.slug, article[lang].title, article[lang].description, articlePage(article, lang)]),
     ['about', t.nav[2], t.aboutIntro, about(t)],
     ['quote', t.nav[3], t.quoteIntro, quotePage(t)],
     ['privacy', privacy[lang].title, privacy[lang].description, legalPage(privacy[lang])],

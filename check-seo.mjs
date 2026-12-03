@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { setTimeout } from 'node:timers/promises';
 import { get } from 'node:http';
+import { articles } from './journal.mjs';
 
 const origin = process.env.SEO_ORIGIN;
 const port = '8097';
@@ -36,7 +37,9 @@ try {
       assert.equal(html.match(/rel="canonical" href="([^"]+)"/)?.[1], url);
       assert(!/<meta[^>]+(?:name="robots"[^>]+content="[^"]*noindex|content="[^"]*noindex[^>]+name="robots")/i.test(html));
       const alternates = [...html.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
-      assert.equal(alternates.length, 3);
+      const article = articles.find(item => url.endsWith(`/${item.slug}.html`) && item.status === 'published');
+      const expectedLanguages = article ? ['en', 'fr'].filter(lang => article[lang]) : ['en', 'fr'];
+      assert.deepEqual(alternates.map(link => link[1]).sort(), [...expectedLanguages, 'x-default'].sort());
       for (const [, language, target] of alternates) {
         assert(urls.includes(target), `hreflang ${language} missing from sitemap: ${target}`);
       }

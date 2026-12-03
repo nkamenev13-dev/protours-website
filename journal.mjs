@@ -1,6 +1,7 @@
 import { champagneTransportArticle } from './articles/champagne-transport.mjs';
+import { montSaintMichelTransportArticle } from './articles/mont-saint-michel-transport.mjs';
 
-// Add articles here. Keep the slug stable and supply both language versions.
+// Add articles here. Keep the slug stable; only supplied languages are generated.
 // Drafts are excluded from navigation, generated pages and the sitemap.
 export const journal = {
   en: {
@@ -25,7 +26,7 @@ export const journal = {
   },
 };
 
-export const articles = [champagneTransportArticle, {
+export const articles = [montSaintMichelTransportArticle, champagneTransportArticle, {
   slug: 'day-trips-from-paris-guide', status: 'published',
   published: '2026-12-01', updated: '2026-12-01', cover: 'normandy.jpg',
   related: ['champagne', 'rouen-etretat', 'loire'],
