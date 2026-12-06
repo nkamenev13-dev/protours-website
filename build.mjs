@@ -118,8 +118,6 @@ function layout(lang, page, title, description, main) {
   <title>${title} · ProTours</title>
   ${editorialMeta}
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="preload" href="../assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/lora.woff2" as="font" type="font/woff2" crossorigin>
   <noscript><style>img[data-gallery-src] { display: none; }</style></noscript>
   <script src="../assets/site.js" type="module"></script>
   <script src="../assets/analytics.js" type="module"></script>
