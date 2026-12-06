@@ -1,6 +1,8 @@
 const measurementId = 'G-7ME1SE0XS1';
 const storageKey = 'protours-analytics-consent';
 const maxAge = 180 * 24 * 60 * 60 * 1000;
+let analyticsAllowed = false;
+const sentLeads = new Set();
 const banner = document.querySelector('[data-consent]');
 const settings = document.querySelector('[data-cookie-settings]');
 window.dataLayer = window.dataLayer || [];
@@ -23,10 +25,11 @@ function savedChoice() {
 }
 
 function loadAnalytics() {
+  analyticsAllowed = true;
   if (document.getElementById('protours-ga4')) return;
   window.gtag('consent', 'update', { analytics_storage: 'granted' });
   window.gtag('js', new Date());
-  window.gtag('config', measurementId);
+  window.gtag('config', measurementId, { page_location: location.origin + location.pathname });
   const script = document.createElement('script');
   script.id = 'protours-ga4';
   script.async = true;
@@ -66,6 +69,7 @@ for (const button of banner.querySelectorAll('[data-consent-choice]')) {
     if (next === 'granted') {
       loadAnalytics();
     } else {
+      analyticsAllowed = false;
       window.gtag('consent', 'update', { analytics_storage: 'denied' });
       removeAnalyticsCookies();
       if (document.getElementById('protours-ga4')) {
@@ -82,3 +86,17 @@ for (const button of banner.querySelectorAll('[data-consent-choice]')) {
     settings.focus();
   });
 }
+
+document.addEventListener('protours:lead-success', ({ detail }) => {
+  if (!analyticsAllowed || !detail?.id || sentLeads.has(detail.id)) return;
+  if (!/^[a-z0-9-]+$/.test(detail.tour_slug) || !['en', 'fr'].includes(detail.language)) return;
+  const key = 'protours-lead-tracked:' + detail.id;
+  try { if (sessionStorage.getItem(key)) return; } catch { /* In-memory guard remains active. */ }
+  sentLeads.add(detail.id);
+  try { sessionStorage.setItem(key, '1'); } catch { /* No personal data is stored. */ }
+  window.gtag('event', 'generate_lead', { tour_slug: detail.tour_slug, language: detail.language });
+});
+document.addEventListener('protours:whatsapp-click', ({ detail }) => {
+  if (!analyticsAllowed || !/^[a-z0-9-]+$/.test(detail?.tour_slug) || !['en', 'fr'].includes(detail?.language)) return;
+  window.gtag('event', 'whatsapp_click', { tour_slug: detail.tour_slug, language: detail.language });
+});

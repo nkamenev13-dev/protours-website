@@ -1,5 +1,6 @@
 import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { stat, readFile } from 'node:fs/promises';
+import { createLeadHandler } from './lead-api.mjs';
 import { createServer } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
@@ -7,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createGzip } from 'node:zlib';
 
 const root = fileURLToPath(new URL('./dist', import.meta.url));
+const leadHandler = createLeadHandler({ tours: JSON.parse(await readFile(join(root, 'lead-config.json'), 'utf8')) });
 const types = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
@@ -37,7 +39,7 @@ async function findFile(pathname) {
 }
 
 createServer(async (req, res) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
+  if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'POST') {
     res.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
   }
@@ -52,6 +54,10 @@ createServer(async (req, res) => {
     res.writeHead(400).end();
     return;
   }
+
+  if (await leadHandler(req, res, url)) return;
+  if (req.method === 'POST') { res.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
+  if (pathname === '/lead-config.json') { res.writeHead(404).end(); return; }
 
   if (pathname === '/health') {
     res.writeHead(200, { 'Content-Type': types['.txt'] }).end('ok');

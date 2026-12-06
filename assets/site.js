@@ -3,9 +3,18 @@ const carousel = document.querySelector('[data-carousel]');
 
 for (const gallery of document.querySelectorAll('[data-gallery]')) {
   const track = gallery.querySelector('[data-photo-track]');
+  const revealPhotos = () => {
+    for (const img of track.querySelectorAll('img[data-gallery-src]')) {
+      if (img.dataset.gallerySrcset) img.srcset = img.dataset.gallerySrcset;
+      img.src = img.dataset.gallerySrc;
+      delete img.dataset.gallerySrc;
+      delete img.dataset.gallerySrcset;
+    }
+  };
+  for (const event of ['pointerdown', 'focusin', 'wheel', 'touchstart', 'scroll']) gallery.addEventListener(event, revealPhotos, { once: true, passive: true });
   const controls = gallery.querySelector('.photo-controls');
   if (!controls) continue;
-  const move = direction => track.scrollBy({ left: direction * track.clientWidth });
+  const move = direction => { revealPhotos(); track.scrollBy({ left: direction * track.clientWidth }); };
   controls.querySelector('[data-photo-prev]').addEventListener('click', () => move(-1));
   controls.querySelector('[data-photo-next]').addEventListener('click', () => move(1));
   if (gallery.classList.contains('card-art')) {
@@ -156,12 +165,79 @@ if (form) {
   const draft = status.querySelector('textarea');
   const copy = status.querySelector('[data-copy]');
   const originalCopyLabel = copy.textContent;
-  form.querySelector('button[type="submit"]').disabled = false;
+  const submit = form.querySelector('button[type="submit"]');
+  submit.disabled = false;
+  const french = document.documentElement.lang === 'fr';
+  const sendStatus = form.querySelector('[data-send-status]');
+  let emailEnabled = false;
+  let pending = false;
+  let accepted = false;
+  let requestId = crypto.randomUUID();
+  let lastPayload = '';
+  const configuration = fetch('/api/form-config', { signal: AbortSignal.timeout(5000) }).then(response => response.ok ? response.json() : {})
+    .then(config => {
+      emailEnabled = config.enabled === true;
+      if (emailEnabled) {
+        submit.textContent = french ? 'Envoyer la demande' : 'Send request';
+        form.querySelector('#mail-help').textContent = french
+          ? 'Nous vous répondrons par e-mail après vérification de la disponibilité.'
+          : 'We will reply by email after checking availability.';
+      }
+      const link = form.querySelector('[data-whatsapp]');
+      const number = config.whatsappNumber;
+      if (!/^\d{8,15}$/.test(number || '')) return;
+      const updateWhatsApp = () => {
+        const title = form.dataset.tour || trip?.selectedOptions?.[0]?.textContent || '';
+        const slug = form.dataset.tourSlug || trip?.value || '';
+        form.querySelector('[data-whatsapp-wrap]').hidden = !slug;
+        link.dataset.tourSlug = slug;
+        const message = french ? `Bonjour ProTours, j’ai une question sur : ${title}.` : `Hello ProTours, I have a question about: ${title}.`;
+        link.href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+      };
+      trip?.addEventListener('change', updateWhatsApp);
+      updateWhatsApp();
+      link.addEventListener('click', () => document.dispatchEvent(new CustomEvent('protours:whatsapp-click', {
+        detail: { tour_slug: link.dataset.tourSlug, language: document.documentElement.lang },
+      })));
+    }).catch(() => { /* Keep the established email-draft fallback available. */ });
 
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (pending || accepted) return;
     if (contact?.disabled) {
       check.click();
+      return;
+    }
+    if (!form.reportValidity()) return;
+    pending = true;
+    submit.disabled = true;
+    await configuration;
+    if (emailEnabled) {
+      const payload = {
+        tour_slug: form.dataset.tourSlug || trip?.value,
+        language: document.documentElement.lang,
+        date: dateInput.value, travellers: travellers.valueAsNumber,
+        name: form.elements.namedItem('name').value.trim(),
+        phone: form.elements.namedItem('phone').value.trim(),
+        email: form.elements.namedItem('email').value.trim(),
+        notes: form.elements.namedItem('notes')?.value.trim() || '',
+        website: form.elements.namedItem('website').value,
+      };
+      const fingerprint = JSON.stringify(payload);
+      if (lastPayload && lastPayload !== fingerprint) requestId = crypto.randomUUID();
+      lastPayload = fingerprint;
+      sendStatus.hidden = false;
+      sendStatus.textContent = french ? 'Envoi en cours…' : 'Sending…';
+      try {
+        const response = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, id: requestId }), signal: AbortSignal.timeout(30000) });
+        const result = await response.json();
+        if (!response.ok || result.success !== true || result.id !== requestId) throw new Error('not_accepted');
+        accepted = true;
+        sendStatus.textContent = french ? `Votre demande a été envoyée. Référence : ${result.id}. Nous confirmerons la disponibilité par e-mail.` : `Your request has been sent. Reference: ${result.id}. We will confirm availability by email.`;
+        document.dispatchEvent(new CustomEvent('protours:lead-success', { detail: { id: result.id, tour_slug: payload.tour_slug, language: payload.language } }));
+      } catch {
+        sendStatus.textContent = french ? `L’envoi n’a pas été confirmé. Vous pouvez réessayer ou nous écrire à ${form.dataset.email}.` : `Sending was not confirmed. You can try again or email ${form.dataset.email}.`;
+      } finally { pending = false; submit.disabled = accepted; }
       return;
     }
     const fields = form.querySelectorAll('label');
@@ -169,6 +245,7 @@ if (form) {
     const lines = tour ? [`${tourLabel}: ${tour}`] : [];
     for (const label of fields) {
       const control = label.control;
+      if (!control || control.name === 'website') continue;
       const value = control.selectedOptions?.[0]?.textContent ?? control.value.trim();
       if (value) lines.push(`${label.firstChild.textContent.trim()}: ${value}`);
     }
@@ -180,6 +257,8 @@ if (form) {
     const subject = encodeURIComponent(form.dataset.subject);
     const body = encodeURIComponent(lines.join('\r\n'));
     window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+    pending = false;
+    submit.disabled = false;
   });
 
   copy.addEventListener('click', async () => {

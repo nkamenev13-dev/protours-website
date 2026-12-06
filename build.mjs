@@ -118,6 +118,9 @@ function layout(lang, page, title, description, main) {
   <title>${title} · ProTours</title>
   ${editorialMeta}
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="preload" href="../assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/lora.woff2" as="font" type="font/woff2" crossorigin>
+  <noscript><style>img[data-gallery-src] { display: none; }</style></noscript>
   <script src="../assets/site.js" type="module"></script>
   <script src="../assets/analytics.js" type="module"></script>
 </head>
@@ -226,7 +229,7 @@ function gallery(t, lang, slug, title, compact = false) {
       compact ? '(max-width: 480px) calc(100vw - 32px), (max-width: 760px) 50vw, 400px' : '(max-width: 760px) calc(100vw - 32px), 65vw', !compact && i === 0, compact))
     : [tourImage(slug, compact ? '' : title, compact), ...(extraPhotos[slug] ?? []).map(src => image(src, compact ? '' : title, true))];
   return `<div class="photo-gallery ${compact ? 'card-art' : 'trip-gallery'}" data-gallery>
-    <div class="photo-track" data-photo-track${pictures.length > 1 ? ` tabindex="0" aria-label="${t.galleryLabel}"` : ''}>${pictures.join('')}</div>
+    <div class="photo-track" data-photo-track${pictures.length > 1 ? ` tabindex="0" aria-label="${t.galleryLabel}"` : ''}>${pictures.map((html, i) => i === 0 ? html : html.replace('src="', 'data-gallery-src="').replace('srcset="', 'data-gallery-srcset="') + `<noscript>${html}</noscript>`).join('')}</div>
     ${pictures.length > 1 ? `<div class="photo-controls" hidden>
       <button type="button" data-photo-prev aria-label="${t.slider.previous}">‹</button>
       <button type="button" data-photo-next aria-label="${t.slider.next}">›</button>
@@ -270,6 +273,7 @@ function tripPage(t, lang, slug, title, description) {
     </div>
     <div class="tour-sections">
       ${details('overview', t.overviewTitle, data?.description ? sheetText(data.description) : paragraphs(description))}
+      ${slug === 'mont-saint-michel-calvados' ? montLogistics(lang) : ''}
       ${details('included', t.includedTitle, data?.included ? sheetText(data.included) : paragraphs(t.included))}
       ${details('excluded', t.excludedTitle, data?.excluded ? sheetText(data.excluded) : paragraphs(t.excluded))}
       ${details('itinerary', t.tripStepsTitle, data?.itinerary ? sheetText(data.itinerary)
@@ -279,6 +283,16 @@ function tripPage(t, lang, slug, title, description) {
       ${details('reviews', t.reviewsTitle, `<p>${t.reviewsEmpty}</p>`)}
       ${details('booking-steps', t.bookingStepsTitle, `<ol>${t.process.map(([name, note]) => `<li><strong>${name}</strong><p>${note}</p></li>`).join('')}</ol>`)}
     </div>
+  </section>`;
+}
+
+function montLogistics(lang) {
+  const fr = lang === 'fr';
+  return `<section id="travel-and-walking" class="tour-section"><h2>${fr ? 'Trajets, temps sur place et marche' : 'Travel time, time on site and walking'}</h2>
+    <p>${fr ? 'Le programme indicatif ci-dessous prévoit un départ de Paris à 07 h 00 et un retour vers 20 h 30. L’arrivée vers 11 h 30 correspond à environ 4 h 30 de trajet aller. Le départ du site est prévu entre 15 h 30 et 16 h 00, puis environ 4 h 30 à 5 h pour rentrer à Paris. Ces estimations dépendent de la circulation et des conditions sur place ; elles ne constituent pas des horaires garantis.' : 'The illustrative itinerary below starts in Paris at 07:00 and returns around 20:30. Arrival around 11:30 allows approximately 4½ hours for the outward journey. Departure from the site is planned for 15:30–16:00, followed by roughly 4½–5 hours back to Paris. Traffic and local conditions can change these estimates; they are not guaranteed arrival times.'}</p>
+    <p>${fr ? 'La plage horaire sur place comprend la promenade guidée du village, le déjeuner, la visite facultative de l’abbaye et le retour au véhicule. Elle ne correspond pas à quatre heures de visite de l’abbaye. La prise en charge à l’hôtel, le transport aller-retour, la promenade guidée du village et l’eau sont inclus ; le billet d’entrée à l’abbaye, le déjeuner et les dépenses personnelles ne le sont pas.' : 'The time on site includes the guided village walk, lunch, an optional abbey visit and getting back to the vehicle. It does not mean four hours inside the abbey. Hotel pickup and drop-off, return transport, a guided village walk and drinking water are included; abbey admission, lunch and personal expenses are excluded.'}</p>
+    <p>${fr ? 'Prévoyez des ruelles pavées en pente et des escaliers, avec une montée supplémentaire si vous visitez l’abbaye. Un véhicule privé ne supprime pas la marche dans le village. La distance et le temps de marche dépendent du lieu de dépose et des visites choisies : indiquez vos besoins de mobilité avant de réserver.' : 'Expect sloping cobbled lanes and stairs, with a further climb if you visit the abbey. Private transport does not remove walking through the village. Walking distance and time depend on the drop-off arrangements and the visits you choose: tell us about mobility needs before booking.'}</p>
+    <p><a href="${fr ? '../en/' : ''}how-to-get-to-mont-saint-michel-from-paris.html"${fr ? ' lang="en"' : ''}>${fr ? 'Guide pratique des transports et de l’abbaye (en anglais)' : 'Read our practical guide to getting to Mont-Saint-Michel from Paris'}</a></p>
   </section>`;
 }
 
@@ -313,7 +327,7 @@ function quoteForm(t, tour) {
   const french = t === copy.fr;
   const policy = privacy[french ? 'fr' : 'en'];
   const travellerInput = `<input id="travellers" name="travellers" type="number" min="${minimum}"${pricing ? ` max="${Math.max(...prices)}"` : ''}${tour ? ` value="${minimum}"` : ''} step="1" required>`;
-  return `<form class="${tour ? 'form' : 'details form'}" data-quote data-email="${email}" data-subject="${subject}" data-tour-language="${t.defaultTourLanguage}"${tourData}>
+  return `<form class="${tour ? 'form' : 'details form'}" data-quote data-tour-slug="${tour?.slug || ''}" data-email="${email}" data-subject="${subject}" data-tour-language="${t.defaultTourLanguage}"${tourData}>
       ${tour ? '' : `<label class="full">${destination}<select name="trip" required><option value="">${t.choose}</option>${t.cards.map(([title], i) => {
         const slug = slugs[i];
         return `<option value="${slug}" data-min-travellers="${tourDetails[slug]?.minimum ?? 1}">${title}</option>`;
@@ -335,8 +349,11 @@ function quoteForm(t, tour) {
       <label>${phone}<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
       <label class="full">${address}<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
       ${tour ? '' : `<label class="full">${comments}<textarea name="notes" rows="3" maxlength="700"></textarea></label>`}
+      <label class="form-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="full"><button type="submit" class="button" disabled>${t.mailButton} ${arrow}</button><p id="mail-help" class="form-help">${t.mailHelp}</p><p class="form-help"><a href="privacy.html">${policy.title}</a></p></div>
       ${tour ? '</fieldset>' : ''}
+      <div class="full" data-whatsapp-wrap hidden><a class="button secondary" data-whatsapp target="_blank" rel="noopener noreferrer">${french ? 'Poser une question sur WhatsApp' : 'Ask a question on WhatsApp'}</a></div>
+      <p class="full" data-send-status role="status" hidden></p>
       <div class="full form-status" hidden><p role="status">${t.mailStatus} <a href="mailto:${email}">${email}</a>.</p>
         <textarea readonly aria-label="${subject}" rows="5"></textarea>
         <button type="button" class="button secondary" data-copy data-copied="${t.copied}">${t.copyRequest}</button>
@@ -483,6 +500,12 @@ for (const [route, document] of [['privacy', privacy.en], ['offer', offer.en]]) 
 }
 
 await writeFile(new URL('robots.txt', root), `User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`);
+await writeFile(new URL('lead-config.json', root), JSON.stringify(Object.fromEntries(slugs.map((slug, index) => [slug, {
+  en: copy.en.cards[index]?.[0], fr: copy.fr.cards[index]?.[0],
+  minimum: tourDetails[slug]?.minimum || 1,
+  maximum: Math.max(...Object.keys(tourDetails[slug]?.tiers || {}).map(Number), 99),
+  sizes: Object.keys(tourDetails[slug]?.tiers || {}).map(Number),
+}]).concat([['other', { en: 'Other itinerary', fr: 'Autre itinéraire', minimum: 1, maximum: 99 }]]))));
 await writeFile(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapUrls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}
