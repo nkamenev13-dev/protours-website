@@ -54,15 +54,21 @@ WhatsApp clicks never generate a lead. Custom events only contain `tour_slug` an
 ## Server email and WhatsApp
 
 The original recipient stays `contact@protours.fr` (content.mjs); there is no client-controlled recipient.
-Configure the existing mail provider in Railway: `SMTP_HOST`, `SMTP_PORT` (465 for TLS or 587 for
+On Railway Hobby use the Resend HTTPS API: set `RESEND_API_KEY` and `EMAIL_FROM` to a sender
+on the verified ProTours domain. Keep the key only in Railway secrets, never in the browser or repo.
+The API uses separate 24-hour idempotency keys for originals and notifications. It takes precedence
+over SMTP when both API settings are present. API acceptance is not proof of inbox delivery.
+Do not replace the domain's OVH receiving MX records when verifying the sending domain.
+
+For hosting that permits SMTP, configure `SMTP_HOST`, `SMTP_PORT` (465 for TLS or 587 for
 STARTTLS), `SMTP_USER`, `SMTP_PASSWORD`, optional verified `SMTP_FROM` (defaults to SMTP_USER).
-Without SMTP configuration the existing mail-draft flow stays available; it cannot confirm delivery.
+Without a configured transport the existing mail-draft flow stays available; it cannot confirm delivery.
 The server accepts validated same-origin POST `/api/leads`, using UUIDs to suppress concurrent/retried
 submissions in a 24-hour in-process cache. It logs only operational status and request ID, never payloads.
 This cache is scoped to one server process; it is not a durable queue or multi-replica delivery guarantee.
 Ambiguous/failed sends do not generate analytics success or an automatic resend.
 
-After SMTP accepts the original, a separate notification goes to `nkamenev13@gmail.com` with the fixed
+After the provider accepts the original, a separate notification goes to `nkamenev13@gmail.com` with the fixed
 subject `[ProTours] Новая заявка` and only the tour title and request ID. It has no client Reply-To,
 attachments or copied original content. Notification errors are logged separately and cannot reverse
 successful receipt of the original. SMTP acceptance is not proof of inbox delivery; check both inboxes

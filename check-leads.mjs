@@ -4,7 +4,22 @@ import { once } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { createLeadHandler, notificationRecipient, notificationSubject } from './lead-api.mjs';
+import { createLeadHandler, createMailer, notificationRecipient, notificationSubject } from './lead-api.mjs';
+
+const apiCalls = [];
+const apiMailer = createMailer({ RESEND_API_KEY: 'test-key', EMAIL_FROM: 'forms@protours.fr' }, async (url, options) => {
+  apiCalls.push({ url, options });
+  return { ok: true, json: async () => ({ id: 'provider-id' }) };
+});
+assert.deepEqual(await apiMailer.sendMail({ from: 'forms@protours.fr', to: 'contact@protours.fr', replyTo: 'test@example.com', subject: 'Test', text: 'Test', idempotencyKey: 'lead/test' }), { accepted: ['contact@protours.fr'] });
+assert.equal(apiCalls[0].url, 'https://api.resend.com/emails');
+assert.equal(apiCalls[0].options.headers['Idempotency-Key'], 'lead/test');
+assert.equal(JSON.parse(apiCalls[0].options.body).reply_to, 'test@example.com');
+for (const response of [{ ok: false, json: async () => ({ message: 'rejected' }) }, { ok: true, json: async () => ({}) }]) {
+  const failing = createMailer({ RESEND_API_KEY: 'test-key', EMAIL_FROM: 'forms@protours.fr' }, async () => response);
+  await assert.rejects(() => failing.sendMail({ to: 'contact@protours.fr' }), /email_api_failed/);
+}
+assert.equal(createMailer({}), null);
 
 const messages = [], logs = [];
 let failOriginal = false, failNotification = false;

@@ -7,7 +7,21 @@ export const notificationSubject = '[ProTours] Новая заявка';
 export function smtpConfigured(env = process.env) {
   return Boolean(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASSWORD);
 }
-export function createMailer(env = process.env) {
+export function createMailer(env = process.env, fetcher = fetch) {
+  if (env.RESEND_API_KEY && env.EMAIL_FROM) return {
+    async sendMail({ from, to, replyTo, subject, text, idempotencyKey }) {
+      const response = await fetcher('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json',
+          ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}) },
+        body: JSON.stringify({ from, to: [to], ...(replyTo ? { reply_to: replyTo } : {}), subject, text }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.id) throw new Error('email_api_failed');
+      return { accepted: [to] };
+    },
+  };
   if (!smtpConfigured(env)) return null;
   return nodemailer.createTransport({
     host: env.SMTP_HOST, port: Number(env.SMTP_PORT || 465),
@@ -20,7 +34,7 @@ const json = (res, code, payload) => {
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
   res.end(JSON.stringify(payload));
 };
-export function createLeadHandler({ tours, mailer = createMailer(), from = process.env.SMTP_FROM || process.env.SMTP_USER, now = Date.now, log = console.info }) {
+export function createLeadHandler({ tours, mailer = createMailer(), from = process.env.EMAIL_FROM || process.env.SMTP_FROM || process.env.SMTP_USER, now = Date.now, log = console.info }) {
   const requests = new Map();
   const rates = new Map();
   return async (req, res, url) => {
@@ -77,7 +91,7 @@ export function createLeadHandler({ tours, mailer = createMailer(), from = proce
     const result = (async () => {
       try {
         const receipt = await mailer.sendMail({
-          from, to: originalRecipient, replyTo: address,
+          from, to: originalRecipient, replyTo: address, idempotencyKey: `lead/${id}`,
           subject: `[ProTours] Booking request ${id}`,
           text: `Tour: ${title}\nRequest ID: ${id}\nDate: ${date}\nTravellers: ${participants}\nTour language: English\nWebsite language: ${language}\nName: ${name}\nPhone: ${phone}\nEmail: ${address}\nComments: ${notes}`,
         });
@@ -88,7 +102,7 @@ export function createLeadHandler({ tours, mailer = createMailer(), from = proce
         return false;
       }
       // Separate minimal notification. Never attach/forward the original message.
-      Promise.resolve().then(() => mailer.sendMail({ from, to: notificationRecipient, subject: notificationSubject, text: `Tour: ${title}\nRequest ID: ${id}` }))
+      Promise.resolve().then(() => mailer.sendMail({ from, to: notificationRecipient, subject: notificationSubject, text: `Tour: ${title}\nRequest ID: ${id}`, idempotencyKey: `notification/${id}` }))
         .then(receipt => {
           const accepted = receipt.accepted?.map(String).includes(notificationRecipient);
           log(JSON.stringify({ event: accepted ? 'lead_notification_accepted' : 'lead_notification_failed', id }));
