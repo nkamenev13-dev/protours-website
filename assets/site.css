@@ -179,6 +179,7 @@ h3 { font-size: 1.2rem; letter-spacing: -.015em; }
 .booking-price dd { font-weight: 700; font-size: 1.15rem; }
 .booking-contact:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .95rem; }
 .booking-contact { min-width: 0; margin: 0; padding: 0; border: 0; }
+.form-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .tour-sections { max-width: 52rem; margin: 2.5rem 0 0; }
 .tour-section { padding: 1.5rem 0; border-top: 1px solid var(--line); }
 .tour-section h2 { font-size: clamp(1.5rem, 2.7vw, 2.2rem); }

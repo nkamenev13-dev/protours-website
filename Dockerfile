@@ -7,7 +7,9 @@ RUN node build.mjs
 
 FROM node:24-bookworm-slim
 WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts
 COPY --from=build /app/dist ./dist
-COPY server.mjs ./
+COPY server.mjs lead-api.mjs content.mjs ./
 USER node
 CMD ["node", "server.mjs"]
