@@ -1,6 +1,42 @@
 const form = document.querySelector('[data-quote]');
 const carousel = document.querySelector('[data-carousel]');
 
+// One lightweight, persistent contact link on every page; no external widget.
+fetch('/api/form-config', { signal: AbortSignal.timeout(5000) })
+  .then(response => response.ok ? response.json() : {})
+  .then(config => {
+    if (!/^\d{8,15}$/.test(config.whatsappNumber || '')) return;
+    const language = document.documentElement.lang;
+    const french = language === 'fr';
+    const title = form?.dataset.tour || '';
+    const slug = form?.dataset.tourSlug || 'general';
+    const message = title
+      ? (french ? `Bonjour ProTours, j’ai une question sur : ${title}.` : `Hello ProTours, I have a question about: ${title}.`)
+      : (french ? 'Bonjour ProTours, j’ai une question sur vos excursions.' : 'Hello ProTours, I have a question about your tours.');
+    const link = document.createElement('a');
+    link.className = 'floating-whatsapp';
+    link.href = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', french ? 'Poser une question sur WhatsApp' : 'Ask a question on WhatsApp');
+    link.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.5 10.5 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1a8.6 8.6 0 0 1-4.2-3.7c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.1.2 2.2 3.4 5.3 4.7 2 .8 2.8.9 3.8.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.5-.4Z"/></svg><span>WhatsApp</span>';
+    link.addEventListener('click', () => document.dispatchEvent(new CustomEvent('protours:whatsapp-click', {
+      detail: { tour_slug: slug, language },
+    })));
+    document.body.append(link);
+    const banner = document.querySelector('[data-consent]');
+    const position = () => {
+      const height = banner && !banner.hidden ? window.innerHeight - banner.getBoundingClientRect().top + 12 : 0;
+      link.style.setProperty('--consent-offset', `${height}px`);
+    };
+    if (banner) {
+      new MutationObserver(position).observe(banner, { attributes: true, attributeFilter: ['hidden'] });
+      new ResizeObserver(position).observe(banner);
+    }
+    window.addEventListener('resize', position, { passive: true });
+    position();
+  }).catch(() => { /* Keep page and booking flow available if configuration fails. */ });
+
 for (const gallery of document.querySelectorAll('[data-gallery]')) {
   const track = gallery.querySelector('[data-photo-track]');
   const revealPhotos = () => {
