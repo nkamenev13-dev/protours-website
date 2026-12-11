@@ -347,3 +347,8 @@ h3 { font-size: 1.2rem; letter-spacing: -.015em; }
   .article-related > ul { grid-template-columns: minmax(0, 1fr); }
   .nav { gap: .6rem 1rem; }
 }
+.floating-whatsapp { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom), var(--consent-offset, 0px)); z-index: 110; display: inline-flex; align-items: center; gap: 9px; min-height: 56px; padding: 12px 19px; border-radius: 999px; background: #146c43; color: #fff; box-shadow: 0 4px 18px #0003; font: 600 16px/1.2 sans-serif; text-decoration: none; }
+.floating-whatsapp svg { width: 30px; height: 30px; flex: none; }
+.floating-whatsapp:hover { background: #105735; color: #fff; }
+.floating-whatsapp:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+@media (max-width: 600px) { .floating-whatsapp { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom), var(--consent-offset, 0px)); width: 56px; height: 56px; padding: 12px; justify-content: center; } .floating-whatsapp span { display: none; } }
