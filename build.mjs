@@ -4,6 +4,7 @@ import { importTours, cardTitleLimit } from './tour-sheet.mjs';
 import { privacy } from './privacy.mjs';
 import { offer } from './offer.mjs';
 import { articles, journal } from './journal.mjs';
+import { tourSeo, tourSearchContent } from './tour-seo.mjs';
 
 const root = new URL('./dist/', import.meta.url);
 const defaultLanguage = 'en';
@@ -270,6 +271,7 @@ function tripPage(t, lang, slug, title, description) {
       ${gallery(t, lang, slug, title)}
     </div>
     <div class="tour-sections">
+      ${lang === 'en' ? tourSearchContent(slug) : ''}
       ${details('overview', t.overviewTitle, data?.description ? sheetText(data.description) : paragraphs(description))}
       ${slug === 'mont-saint-michel-calvados' ? montLogistics(lang) : ''}
       ${details('included', t.includedTitle, data?.included ? sheetText(data.included) : paragraphs(t.included))}
@@ -477,7 +479,8 @@ for (const [lang, t] of Object.entries(copy)) {
       const slug = slugs[i];
       const title = importedTours[lang]?.[slug] ? name : slug === 'champagne' ? t.tripTitle : name;
       const description = slug === 'champagne' && !importedTours[lang]?.[slug] ? t.champagneIntro : summary;
-      return [slug, title, description, tripPage(t, lang, slug, title, description)];
+      const seo = lang === 'en' ? tourSeo[slug] : null;
+      return [slug, seo?.title || title, seo?.description || description, tripPage(t, lang, slug, title, description)];
     }),
   ];
   await Promise.all(pages.map(([route, title, description, main]) =>
