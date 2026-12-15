@@ -5,6 +5,7 @@ import { privacy } from './privacy.mjs';
 import { offer } from './offer.mjs';
 import { articles, journal } from './journal.mjs';
 import { tourSeo, tourSearchContent } from './tour-seo.mjs';
+import { tourOptions } from './tour-options.mjs';
 
 const root = new URL('./dist/', import.meta.url);
 const defaultLanguage = 'en';
@@ -332,6 +333,7 @@ function quoteForm(t, tour) {
         const slug = slugs[i];
         return `<option value="${slug}" data-min-travellers="${tourDetails[slug]?.minimum ?? 1}">${title}</option>`;
       }).join('')}<option value="other">${t.other}</option></select></label>`}
+      ${Object.entries(tourOptions).filter(([slug]) => !tour || tour.slug === slug).map(([slug, options]) => `<fieldset class="full tour-options" data-tour-options="${slug}"${tour ? '' : ' hidden disabled'}><legend>${french ? 'Options supplémentaires' : 'Optional extras'}</legend>${options.map(option => `<label class="tour-option"><input type="checkbox" name="extras" value="${option.id}" data-extra-price="${option.price}"><span>${option[french ? 'fr' : 'en']} — +€${option.price} ${french ? 'pour tout le groupe' : 'for the whole group'}</span></label>`).join('')}<p class="form-help">${french ? 'Facultatif. Le supplément est ajouté une seule fois au total du groupe.' : 'Optional. The supplement is added once to the group total.'}</p></fieldset>`).join('')}
       <label>${date}<input name="date" type="date" required></label>
       ${tour ? `<div class="traveller-field"><label for="travellers">${travellers}</label>
         <div class="traveller-stepper" data-traveller-stepper>
@@ -341,7 +343,9 @@ function quoteForm(t, tour) {
         </div></div>` : `<label>${travellers}${travellerInput}</label>`}
       ${pricing ? `<div class="full booking-price" data-prices='${JSON.stringify(tiers)}'>
         <dl><div><dt>${french ? 'Prix par personne' : 'Price per person'}</dt><dd data-person-price>–</dd></div>
+        <div><dt>${french ? 'Options pour le groupe' : 'Group extras'}</dt><dd data-extras-price>–</dd></div>
         <div><dt>${french ? 'Total du groupe' : 'Group total'}</dt><dd data-total-price>–</dd></div></dl>
+        <p class="form-help">${french ? 'Le prix par personne correspond au tarif du tour, hors options.' : 'The per-person price is the tour rate, before optional extras.'}</p>
       </div>` : ''}
       ${tour ? `<div class="full"><button type="button" class="button" data-check disabled>${t.checkAvailability}</button><p class="form-help">${t.availabilityNote}</p></div>
       <fieldset class="booking-contact full" data-contact hidden disabled>` : ''}
@@ -506,6 +510,8 @@ await writeFile(new URL('lead-config.json', root), JSON.stringify(Object.fromEnt
   minimum: tourDetails[slug]?.minimum || 1,
   maximum: Math.max(...Object.keys(tourDetails[slug]?.tiers || {}).map(Number), 99),
   sizes: Object.keys(tourDetails[slug]?.tiers || {}).map(Number),
+  tiers: tourDetails[slug]?.tiers || {},
+  options: tourOptions[slug] || [],
 }]).concat([['other', { en: 'Other itinerary', fr: 'Autre itinéraire', minimum: 1, maximum: 99 }]]))));
 await writeFile(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

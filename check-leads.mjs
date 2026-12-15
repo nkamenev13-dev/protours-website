@@ -59,6 +59,27 @@ try {
   assert.equal(messages.filter(mail => mail.to === notificationRecipient).length, 1);
 } finally { await new Promise(resolve => server.close(resolve)); }
 
+// Optional extras are allowlisted per tour and charged once per group by the server.
+const extraMessages = [];
+const extraHandler = createLeadHandler({ tours: { bruges: { en: 'Bruges', fr: 'Bruges', minimum: 2, sizes: [2, 3], tiers: { 2: 350, 3: 320 }, options: [{ id: 'local-guide', en: 'Local guide', fr: 'Guide local', price: 250 }] } }, from: 'forms@protours.fr', log() {}, mailer: { async sendMail(mail) { extraMessages.push(mail); return { accepted: [mail.to] }; } } });
+const extraServer = createServer((req, res) => extraHandler(req, res, new URL(req.url, 'http://localhost')));
+extraServer.listen(0, '127.0.0.1'); await once(extraServer, 'listening');
+const extraOrigin = `http://127.0.0.1:${extraServer.address().port}`;
+const extraPost = data => fetch(extraOrigin + '/api/leads', { method: 'POST', headers: { Origin: extraOrigin, 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, id: randomUUID(), tour_slug: 'bruges', ...data }) });
+try {
+  assert.equal((await extraPost({ extras: ['local-guide'], total: 1, extraPrice: 1 })).status, 200);
+  await new Promise(resolve => setImmediate(resolve));
+  const original = extraMessages.find(mail => mail.to === 'contact@protours.fr');
+  assert(original.text.includes('Local guide: EUR 250 per group'));
+  assert(original.text.includes('Group total: EUR 950'));
+  assert(!extraMessages.find(mail => mail.to === notificationRecipient).text.includes('guide'));
+  assert.equal((await extraPost({ extras: ['unknown'] })).status, 400);
+  assert.equal((await extraPost({ extras: ['local-guide', 'local-guide'] })).status, 400);
+  assert.equal((await extraPost({ extras: 'local-guide' })).status, 400);
+  assert.equal((await extraPost({ extras: [], travellers: 3 })).status, 200);
+  assert(extraMessages.some(mail => mail.text.includes('Group total: EUR 960')));
+} finally { await new Promise(resolve => extraServer.close(resolve)); }
+
 // Test the actual consent-gated event handlers without contacting Google.
 for (const consent of ['denied', 'granted']) {
   const listeners = new Map(), sent = [], store = new Map();

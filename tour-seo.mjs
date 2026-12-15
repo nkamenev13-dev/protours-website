@@ -40,9 +40,9 @@ export const tourSeo = {
   },
   bruges: {
     title: 'Private Bruges Day Trip from Paris',
-    description: 'Plan a private Bruges day trip from Paris with hotel pickup, canals and medieval streets. Choose optional visits for your group and request a quote.',
+    description: 'Book a private Bruges day trip from Paris with hotel pickup, a canal boat trip, chocolate museum admission and beer tasting included. Request your date.',
     heading: 'Visit Bruges from Paris with your own group',
-    intro: 'A private Bruges day trip from Paris gives your group a full day in Belgium with a return to Paris in the evening. Explore the historic centre and canals, then choose optional visits such as a canal cruise, chocolate museum or brewery. These activities depend on availability and are planned around your interests; confirm their costs when requesting your program.',
+    intro: 'A private Bruges day trip from Paris gives your group a full day in Belgium with a return to Paris in the evening. Explore the historic centre and canals with a canal boat trip, chocolate museum admission and beer tasting included. Lunch and personal expenses are extra. You can add a local guide for €250 for the whole group. The boat trip depends on weather and operating conditions.',
     keywords: ['bruges day trip from paris', 'private bruges tour from paris', 'paris to bruges private day trip', 'bruges belgium day trip from paris', 'private day tour paris to bruges', 'bruges day trip with private driver from paris'],
   },
 };
