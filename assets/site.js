@@ -1,4 +1,5 @@
 const form = document.querySelector('[data-quote]');
+const selectedExtras = () => [...(form?.querySelectorAll('input[name="extras"]:checked') || [])].filter(input => !input.closest('fieldset').disabled);
 const carousel = document.querySelector('[data-carousel]');
 
 // One lightweight, persistent contact link on every page; no external widget.
@@ -135,6 +136,18 @@ if (form) {
   const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
     .map(part => String(part).padStart(2, '0')).join('-');
   const dateInput = form.elements.namedItem('date');
+  if (trip) {
+    const updateExtras = () => {
+      for (const group of form.querySelectorAll('[data-tour-options]')) {
+        const active = group.dataset.tourOptions === trip.value;
+        group.hidden = !active;
+        group.disabled = !active;
+        if (!active) for (const input of group.querySelectorAll('input')) input.checked = false;
+      }
+    };
+    trip.addEventListener('change', updateExtras);
+    updateExtras();
+  }
   dateInput.min = date;
   const travellers = form.elements.namedItem('travellers');
   const priceBox = form.querySelector('[data-prices]');
@@ -177,12 +190,15 @@ if (form) {
       const count = travellers.valueAsNumber;
       const amount = tiers[count];
       person.textContent = amount === undefined ? '–' : money.format(amount);
-      total.textContent = amount === undefined ? '–' : money.format(Math.round(amount * 100) * count / 100);
+      const supplement = selectedExtras().reduce((sum, input) => sum + Number(input.dataset.extraPrice), 0);
+      priceBox.querySelector('[data-extras-price]').textContent = money.format(supplement);
+      total.textContent = amount === undefined ? '–' : money.format(Math.round(amount * 100) * count / 100 + supplement);
       travellers.setCustomValidity(Number.isInteger(count) && amount === undefined
         ? (document.documentElement.lang === 'fr' ? 'Choisissez un nombre de participants couvert par le tarif.' : 'Choose a group size with an available price.')
         : '');
     };
     travellers.addEventListener('input', updatePrice);
+    for (const input of form.querySelectorAll('input[name="extras"]')) input.addEventListener('change', updatePrice);
     updatePrice();
   }
   const check = form.querySelector('[data-check]');
@@ -257,6 +273,7 @@ if (form) {
         phone: form.elements.namedItem('phone').value.trim(),
         email: form.elements.namedItem('email').value.trim(),
         notes: form.elements.namedItem('notes')?.value.trim() || '',
+        extras: selectedExtras().map(input => input.value),
         website: form.elements.namedItem('website').value,
       };
       const fingerprint = JSON.stringify(payload);
@@ -281,11 +298,12 @@ if (form) {
     const lines = tour ? [`${tourLabel}: ${tour}`] : [];
     for (const label of fields) {
       const control = label.control;
-      if (!control || control.name === 'website') continue;
+      if (!control || control.name === 'website' || control.name === 'extras') continue;
       const value = control.selectedOptions?.[0]?.textContent ?? control.value.trim();
       if (value) lines.push(`${label.firstChild.textContent.trim()}: ${value}`);
     }
     lines.push(form.dataset.tourLanguage);
+    for (const input of selectedExtras()) lines.push(`${input.parentElement.textContent.trim()}`);
 
     draft.value = lines.join('\n');
     copy.textContent = originalCopyLabel;

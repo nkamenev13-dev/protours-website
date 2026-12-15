@@ -66,16 +66,18 @@ export function createLeadHandler({ tours, mailer = createMailer(), from = proce
     const name = clean('name', 120), phone = clean('phone', 40), address = clean('email', 160), date = clean('date', 10);
     const notes = typeof data.notes === 'string' && data.notes.length <= 700 ? data.notes.replaceAll('\0', '') : '';
     const tour = tours[slug];
+    const extras = data.extras ?? [];
+    const validExtras = Array.isArray(extras) && extras.length <= 10 && new Set(extras).size === extras.length && extras.every(id => typeof id === 'string' && tour?.options?.some(option => option.id === id));
     const participants = Number(data.travellers);
     const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
     if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id) || !tour || !['en', 'fr'].includes(language) || !name || !phone ||
         !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(address) || !validDate || date < new Date(now()).toISOString().slice(0, 10) ||
         !Number.isInteger(participants) || participants < tour.minimum || participants > (tour.maximum || 99) ||
-        (tour.sizes?.length && !tour.sizes.includes(participants)) || (data.notes != null && (typeof data.notes !== 'string' || data.notes.length > 700)) || data.website) {
+        !validExtras || (tour.sizes?.length && !tour.sizes.includes(participants)) || (data.notes != null && (typeof data.notes !== 'string' || data.notes.length > 700)) || data.website) {
       json(res, 400, { error: 'fields' }); return true;
     }
     for (const [key, entry] of requests) if (now() - entry.time > 86400000) requests.delete(key);
-    const fingerprint = createHash('sha256').update(JSON.stringify([slug, language, name, phone, address, date, participants, notes])).digest('hex');
+    const fingerprint = createHash('sha256').update(JSON.stringify([slug, language, name, phone, address, date, participants, notes, [...extras].sort()])).digest('hex');
     if (requests.has(id)) {
       const saved = requests.get(id);
       if (saved.fingerprint !== fingerprint) json(res, 409, { error: 'id_conflict' });
@@ -88,12 +90,17 @@ export function createLeadHandler({ tours, mailer = createMailer(), from = proce
     if (++rate.count > 10 || requests.size >= 5000) { json(res, 429, { error: 'rate' }); return true; }
     rates.set(ip, rate);
     const title = tour[language] || tour.en;
+    const options = extras.map(id => tour.options.find(option => option.id === id));
+    const supplement = options.reduce((sum, option) => sum + option.price, 0);
+    const basePrice = tour.tiers?.[participants];
+    const priceLines = options.map(option => `${option[language] || option.en}: EUR ${option.price} per group`);
+    if (basePrice != null) priceLines.push(`Tour rate per person: EUR ${basePrice}`, `Group extras: EUR ${supplement}`, `Group total: EUR ${basePrice * participants + supplement}`);
     const result = (async () => {
       try {
         const receipt = await mailer.sendMail({
           from, to: originalRecipient, replyTo: address, idempotencyKey: `lead/${id}`,
           subject: `[ProTours] Booking request ${id}`,
-          text: `Tour: ${title}\nRequest ID: ${id}\nDate: ${date}\nTravellers: ${participants}\nTour language: English\nWebsite language: ${language}\nName: ${name}\nPhone: ${phone}\nEmail: ${address}\nComments: ${notes}`,
+          text: `Tour: ${title}\nRequest ID: ${id}\nDate: ${date}\nTravellers: ${participants}\n${priceLines.join('\n')}\nTour language: English\nWebsite language: ${language}\nName: ${name}\nPhone: ${phone}\nEmail: ${address}\nComments: ${notes}`,
         });
         if (!receipt.accepted?.map(String).some(value => value.toLowerCase() === originalRecipient)) throw new Error('recipient_not_accepted');
         log(JSON.stringify({ event: 'lead_accepted', id, tour_slug: slug }));
